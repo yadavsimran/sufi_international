@@ -1,0 +1,12 @@
+import React, {useState, useEffect} from 'react';
+import {Menu, X, ChevronDown, ArrowRight} from 'lucide-react';
+
+export default function Header(){
+ const [hash,setHash]=useState(window.location.hash||'#home');
+ const [open,setOpen]=useState(false);
+ const [company,setCompany]=useState(false);
+ useEffect(()=>{const update=()=>{setHash(window.location.hash||'#home');setOpen(false);setCompany(false)};window.addEventListener('hashchange',update);return()=>window.removeEventListener('hashchange',update)},[]);
+ const active=hash==='#contact'?null:({'#welcome':'company','#why-sufi':'company','#what-we-do':'procedures','#opportunities':'demands','#documents':'documents'}[hash]||'home');
+ const link=(id,href,label)=><a href={href} className={active===id?'active':undefined} aria-current={active===id?'page':undefined} onClick={()=>setOpen(false)}>{label}</a>;
+ return <header><div className="wrap nav"><a href="#home" className="brand" aria-label="Sufi International Services home"><img className="brandlogo" src="/assets/sufi-logo.png" alt="Sufi International Services Pvt. Ltd."/></a><div className="navline"/><button className="menubutton" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav className={open?'open':''} aria-label="Main navigation">{link('home','#home','Home')}<div className="dropdown"><button className={active==='company'?'active':undefined} aria-expanded={company} onClick={()=>setCompany(!company)}>Company <ChevronDown size={15}/></button>{company&&<div className="dropdownpanel"><a href="#welcome">About us</a><a href="#why-sufi">Why choose Sufi</a></div>}</div>{link('procedures','#what-we-do','Procedures')}{link('demands','#opportunities','Demands')}{link('documents','#documents','Documents')}</nav><a className="contactbtn" href="#contact">Get in Touch <ArrowRight size={18}/></a></div></header>;
+}

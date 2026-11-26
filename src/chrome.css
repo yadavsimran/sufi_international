@@ -1,0 +1,13 @@
+/* Shared site chrome: identical at each viewport size on every page. */
+.site .wrap{max-width:1280px;padding-left:40px;padding-right:40px}
+.site .topinner{height:40px;font-size:14px}
+.site .nav{height:107px;gap:34px}
+.site .brand{width:145px;height:100px;flex:none;background-size:1122px 1402px;background-position:-64px -42px}
+.site .contactbtn{background:#c4161c;padding:12px 19px;font-size:16px}
+.site .nav nav>a,.site .dropdown>button{border-bottom:3px solid transparent}
+.site .nav nav .active{color:#d0121b;border-bottom-color:#d0121b}
+.site .footinner{min-height:96px;gap:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap}
+.site .footinner a{font-size:15px;gap:15px}
+.site .footinner a+a{border-left:1px solid #b4d6bc;padding-left:30px}
+@media(min-width:701px) and (max-width:1100px){.site .nav{gap:16px}.site .nav .brand{width:110px}.site .navline{display:none}.site .nav nav{font-size:14px;gap:8px}.site .contactbtn{font-size:14px;padding:10px}.site .footinner{flex-wrap:wrap;justify-content:center;padding-top:20px;padding-bottom:20px}.site .footinner a+a{border:0;padding-left:0}}
+@media(max-width:700px){.site .wrap{padding-left:20px;padding-right:20px}.site .topinner{height:38px;font-size:12px}.site .nav{height:78px}.site .brand{width:90px;height:76px;background-size:785.4px 981.4px;background-position:-45px -28px}.site .footinner{min-height:0;flex-direction:column;align-items:flex-start;padding-top:28px;padding-bottom:28px;gap:20px}.site .footinner a{font-size:14px;gap:12px;overflow-wrap:anywhere}.site .footinner a+a{border:0;padding-left:0}}
