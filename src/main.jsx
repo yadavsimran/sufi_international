@@ -2,6 +2,7 @@ import React, {useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {MapPin, Phone, Mail, Menu, X, ArrowRight, Sprout, HardHat, ConciergeBell, Settings, UsersRound, TrendingUp, GraduationCap, CalendarDays, BadgeCheck, ChevronDown, Linkedin, Facebook, Youtube} from 'lucide-react';
 import './style.css';
+import './reference.css';
 
 const A='/assets/';
 const jobs=[['Agriculture','agriculture.jpg',Sprout],['Construction','construction.jpg',HardHat],['Hospitality','hospitality.jpg',ConciergeBell],['Manufacturing','manufacturing.jpg',Settings]];

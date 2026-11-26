@@ -1,0 +1,30 @@
+/* Original artwork is reused directly so the reference imagery stays exact. */
+.brand{height:100%;display:flex;align-items:center}
+.brandlogo{width:112px;height:100px;object-fit:contain;object-position:left;content:url('/assets/home-reference.png');visibility:hidden}
+.brand{background:url('/assets/home-reference.png') no-repeat;background-size:1122px 1402px;background-position:-64px -42px;width:145px;height:108px}
+.hero{height:auto;aspect-ratio:1122/318;background:url('/assets/home-reference.png') no-repeat;background-size:100% auto;background-position:0 13.284%}
+.hero>img{display:none}
+.heropanel{background:none;border-radius:0;width:54%}
+.herotext{opacity:0}
+.herotext:focus-within{opacity:1;background:#f7f8f8;padding:12px;border-radius:8px}
+.wrap{max-width:1122px;padding-left:53px;padding-right:49px}
+.nav{height:107px;gap:34px}
+.topinner{height:37px}
+.content{padding-top:28px;padding-bottom:38px}
+.welcome{grid-template-columns:44% 1fr;gap:36px}
+.skyline{height:auto;aspect-ratio:450/245;object-fit:cover;object-position:center;visibility:hidden}
+.welcome{position:relative}
+.welcome:before{content:'';position:absolute;top:0;left:0;width:44%;aspect-ratio:450/245;border-radius:12px;background:url('/assets/home-reference.png') no-repeat;background-size:249.333% 572.245%;background-position:7.887% 42.264%}
+.job{height:auto;aspect-ratio:249/181;background-image:url('/assets/home-reference.png');background-repeat:no-repeat;background-size:450.602% 774.586%;background-position:6.071% 77.887%}
+.job:nth-child(2){background-position:36.39% 77.887%}
+.job:nth-child(3){background-position:66.208% 77.887%}
+.job:nth-child(4){background-position:95.418% 77.887%}
+.job img,.job:after{display:none}
+.joblabel{opacity:0}
+.job:focus-visible{outline:3px solid #d11b22;outline-offset:4px}
+.job:hover{filter:brightness(1.07)}
+h2{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.035em}
+.welcome h2{font-size:34px;line-height:1.02}
+.stats{margin-top:16px}.why article{padding:14px 22px}
+@media(min-width:701px){.hero .greenbtn{pointer-events:auto}.textsection,.opportunities,.why{margin-top:31px}}
+@media(max-width:700px){.wrap{padding-left:20px;padding-right:20px}.nav{height:78px}.brand{width:90px;height:76px;background-size:785.4px 981.4px;background-position:-45px -28px}.hero{aspect-ratio:auto;height:360px;background-size:auto 1587px;background-position:65% -163px}.heropanel{width:100%;top:auto;bottom:0;height:auto;padding:20px;background:#f6f8f7}.herotext{opacity:1;margin:0}.hero h1{font-size:31px}.hero p{font-size:14px}.greenbtn{font-size:14px}.welcome{grid-template-columns:1fr}.skyline{width:100%;aspect-ratio:450/245}.welcome:before{width:100%}.welcome h2{font-size:29px}.job{aspect-ratio:249/181}.topinner{font-size:12px}}
