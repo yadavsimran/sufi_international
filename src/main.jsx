@@ -11,6 +11,7 @@ import './chrome.css';
 import './hero.css';
 import './mobile-header.css';
 import './jobs.css';
+import './spacing.css';
 
 const A='/assets/';
 const jobs=[['Agriculture','agriculture-new.jpg',Sprout],['Construction','hero-worker.jpg',HardHat],['Hospitality','hospitality-new.jpg',ConciergeBell],['Manufacturing','manufacturing.jpg',Settings]];
