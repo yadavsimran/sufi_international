@@ -16,9 +16,8 @@
 .topinner{height:37px}
 .content{padding-top:28px;padding-bottom:38px}
 .welcome{grid-template-columns:44% 1fr;gap:36px}
-.skyline{height:auto;aspect-ratio:450/245;object-fit:cover;object-position:center;visibility:hidden}
+.skyline{height:auto;aspect-ratio:450/245;object-fit:cover;object-position:center;visibility:visible}
 .welcome{position:relative}
-.welcome:before{content:'';position:absolute;top:0;left:0;width:44%;aspect-ratio:450/245;border-radius:12px;background:url('/assets/home-reference.png') no-repeat;background-size:249.333% 572.245%;background-position:7.887% 42.264%}
 .job{height:auto;aspect-ratio:249/181;background-image:url('/assets/home-reference.png');background-repeat:no-repeat;background-size:450.602% 774.586%;background-position:6.071% 77.887%}
 .job:nth-child(2){background-position:36.39% 77.887%}
 .job:nth-child(3){background-position:66.208% 77.887%}
