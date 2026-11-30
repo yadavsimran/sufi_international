@@ -1,0 +1,9 @@
+/* Real photographs with crisp HTML labels instead of screenshot cards. */
+.jobgrid .job{background:none;isolation:isolate;height:auto;aspect-ratio:249/181}
+.jobgrid .job img{display:block;width:100%;height:100%;object-fit:cover}
+.jobgrid .job:after{display:block;inset:45% 0 0;background:linear-gradient(transparent,#003b1d 95%);z-index:0}
+.jobgrid .joblabel{opacity:1;z-index:1;bottom:16px;left:18px;right:16px;gap:12px}
+.jobgrid .joblabel strong{font-size:clamp(14px,1.4vw,20px)}
+.jobgrid .job:hover{filter:none}
+@media(max-width:700px){.jobgrid .joblabel{left:12px;right:10px;bottom:12px;gap:7px}.jobgrid .joblabel strong{font-size:14px}.jobgrid .joblabel>svg{width:25px;height:25px;flex:none}}
+@media(max-width:350px){.jobgrid{grid-template-columns:1fr}.jobgrid .joblabel strong{font-size:17px}}
