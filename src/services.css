@@ -1,0 +1,8 @@
+.services-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.services-intro p{max-width:48ch;margin-bottom:0}
+.services-list{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.services-list li{display:flex;align-items:flex-start;gap:18px}
+.service-icon{display:grid;place-items:center;width:54px;height:54px;flex:none;border-radius:12px;background:#edf5ee;color:#08713a}
+.services-list h3{font-size:18px;line-height:1.4;margin:0;color:#073b2a}
+.services-list p{font-size:16px;line-height:1.6;margin:6px 0 0;max-width:48ch}
+@media(max-width:700px){.services-section{grid-template-columns:minmax(0,1fr);gap:28px}.services-list{gap:24px}.services-list li{gap:16px}.service-icon{width:48px;height:48px}.services-list h3{font-size:17px}.services-list p{margin:6px 0 0}.services-intro p{margin-bottom:0}}
