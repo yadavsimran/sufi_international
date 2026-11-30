@@ -1,0 +1,7 @@
+@media(max-width:700px){
+ .site.contact-page .contact-banner{height:auto;aspect-ratio:auto;background:none;display:flex;flex-direction:column}
+ /* Show the right-hand handshake artwork at the screen width. */
+ .site.contact-page .contact-banner:before{content:'';display:block;width:100%;aspect-ratio:673/155;background-image:url('/assets/contact-reference.png');background-repeat:no-repeat;background-size:215.156% 700.645%;background-position:100% 15.038%}
+ .site.contact-page .contact-banner-copy,.site.contact-page .contact-banner-copy:focus-within{position:relative;inset:auto;opacity:1;width:100%;height:auto;padding:22px 20px 24px;background:#f6f8fa}
+ .site.contact-page .contact-banner h1{margin-bottom:10px}
+}

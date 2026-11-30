@@ -14,6 +14,7 @@ import './jobs.css';
 import './spacing.css';
 import Services from './Services.jsx';
 import './feature-cards.css';
+import './mobile-contact.css';
 
 const A='/assets/';
 const jobs=[['Agriculture','agriculture-new.jpg',Sprout],['Construction','hero-worker.jpg',HardHat],['Hospitality','hospitality-new.jpg',ConciergeBell],['Manufacturing','manufacturing.jpg',Settings]];
