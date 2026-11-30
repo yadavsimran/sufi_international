@@ -1,4 +1,17 @@
-/* Render the hero copy as crisp text, with only its CTA accepting clicks. */
-.hero .heropanel{pointer-events:none}
-.hero .greenbtn{pointer-events:auto}
-@media(max-width:700px){.hero{height:auto;aspect-ratio:auto;padding-top:230px;background-size:auto 1402px;background-position:right -144px}.hero .heropanel{position:relative;inset:auto;width:100%;height:auto;border-radius:0;padding:25px 20px;background:#f5f7f9}.hero .herotext,.hero .herotext:focus-within{margin:0;padding:0;opacity:1;background:none}.hero h1{font-size:clamp(30px,7.2vw,46px)}.hero p{white-space:normal;font-size:16px;margin-bottom:20px}.hero .greenbtn{font-size:16px;padding:11px 22px}}
+/* Keep the entire real photograph visible on every screen. */
+.hero{display:flex;align-items:stretch;height:auto;min-height:340px;aspect-ratio:auto;padding:0;background:#edf2f5}
+.hero>img{display:block;order:1;width:48%;height:auto;object-fit:contain;object-position:center;background:#e7edf0;align-self:stretch}
+.hero .heropanel{position:relative;inset:auto;order:0;display:flex;align-items:center;width:52%;height:auto;border-radius:0;padding:48px 3vw 48px 6.55vw;background:linear-gradient(110deg,#f8f9fa,#edf2f5);pointer-events:none}
+.hero .herotext,.hero .herotext:focus-within{opacity:1;min-width:0;width:100%;margin:0;padding:0;background:none}
+.hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(32px,4.15vw,72px);line-height:1.12;letter-spacing:-.035em;margin:0 0 16px}
+.hero p{white-space:normal;font-size:clamp(16px,1.45vw,23px);line-height:1.45;margin:0 0 24px}
+.hero .greenbtn{pointer-events:auto;font-size:clamp(16px,1.4vw,21px);padding:12px 24px;line-height:1.35}
+.hero .greenbtn:focus-visible{outline:3px solid #c4161c;outline-offset:4px}
+@media(max-width:700px){
+ .hero{flex-direction:column;min-height:0;padding:0;background:#f5f7f9}
+ .hero>img{order:0;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;align-self:auto}
+ .hero .heropanel{order:1;width:100%;height:auto;padding:25px 20px;background:#f5f7f9}
+ .hero h1{font-size:clamp(30px,7.2vw,46px)}
+ .hero p{font-size:16px;margin-bottom:20px}
+ .hero .greenbtn{font-size:16px;padding:11px 22px}
+}
