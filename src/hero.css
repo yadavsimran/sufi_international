@@ -1,4 +1,14 @@
 /* Render the hero copy as crisp text, with only its CTA accepting clicks. */
 .hero .heropanel{pointer-events:none}
 .hero .greenbtn{pointer-events:auto}
-@media(max-width:700px){.hero{height:auto;aspect-ratio:auto;padding-top:230px;background-size:auto 1402px;background-position:right -144px}.hero .heropanel{position:relative;inset:auto;width:100%;height:auto;border-radius:0;padding:25px 20px;background:#f5f7f9}.hero .herotext,.hero .herotext:focus-within{margin:0;padding:0;opacity:1;background:none}.hero h1{font-size:clamp(30px,7.2vw,46px)}.hero p{white-space:normal;font-size:16px;margin-bottom:20px}.hero .greenbtn{font-size:16px;padding:11px 22px}}
+@media(max-width:700px){
+ .hero{height:auto;aspect-ratio:auto;padding:0;background:#f5f7f9}
+ /* Scale the complete right-hand artwork to the phone width instead of
+    displaying a fixed 1122px-wide background through a narrow viewport. */
+ .hero:before{content:'';display:block;width:100%;aspect-ratio:622/318;background-image:url('/assets/home-reference.png');background-repeat:no-repeat;background-size:180.386% 440.881%;background-position:100% 13.284%}
+ .hero .heropanel{position:relative;inset:auto;width:100%;height:auto;border-radius:0;padding:25px 20px;background:#f5f7f9}
+ .hero .herotext,.hero .herotext:focus-within{margin:0;padding:0;opacity:1;background:none}
+ .hero h1{font-size:clamp(30px,7.2vw,46px)}
+ .hero p{white-space:normal;font-size:16px;margin-bottom:20px}
+ .hero .greenbtn{font-size:16px;padding:11px 22px}
+}
