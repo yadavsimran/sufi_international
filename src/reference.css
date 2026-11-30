@@ -17,7 +17,7 @@
 .content{padding-top:28px;padding-bottom:38px}
 .welcome{grid-template-columns:44% 1fr;gap:36px}
 .skyline-frame{width:100%;aspect-ratio:450/245;overflow:hidden;border-radius:12px}
-.skyline-frame .skyline{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center;visibility:visible;transform:scale(1.65);transform-origin:60% 65%;border-radius:0}
+.skyline-frame .skyline{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center 60%;visibility:visible;border-radius:0}
 .welcome{position:relative}
 .job{height:auto;aspect-ratio:249/181;background-image:url('/assets/home-reference.png');background-repeat:no-repeat;background-size:450.602% 774.586%;background-position:6.071% 77.887%}
 .job:nth-child(2){background-position:36.39% 77.887%}
