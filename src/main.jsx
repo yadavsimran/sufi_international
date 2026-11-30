@@ -9,6 +9,7 @@ import useContactRoute from './useContactRoute.js';
 import Header from './Header.jsx';
 import './chrome.css';
 import './hero.css';
+import './mobile-header.css';
 
 const A='/assets/';
 const jobs=[['Agriculture','agriculture.jpg',Sprout],['Construction','construction.jpg',HardHat],['Hospitality','hospitality.jpg',ConciergeBell],['Manufacturing','manufacturing.jpg',Settings]];
