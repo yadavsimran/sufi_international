@@ -15,7 +15,6 @@ import './spacing.css';
 import Services from './Services.jsx';
 import './feature-cards.css';
 import './mobile-contact.css';
-import './logo.css';
 import Company, {useCompanyPage} from './Company.jsx';
 
 const A='/assets/';

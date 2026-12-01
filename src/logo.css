@@ -1,4 +1,0 @@
-/* Use the original logo bitmap rather than enlarging a screenshot crop. */
-.site .nav .brand{background:none;display:flex;align-items:center}
-.site .brandlogo{display:block;width:106px;height:90px;object-fit:contain;object-position:left;visibility:visible;flex:none}
-@media(max-width:700px){.site .brandlogo{width:80px;height:68px}}

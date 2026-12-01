@@ -1,7 +1,7 @@
 /* Original artwork is reused directly so the reference imagery stays exact. */
 .brand{height:100%;display:flex;align-items:center}
-.brandlogo{display:block;width:106px;height:90px;object-fit:contain;object-position:left;visibility:visible}
-.brand{background:none;width:145px;height:108px}
+.brandlogo{width:112px;height:100px;object-fit:contain;object-position:left;content:url('/assets/home-reference.png');visibility:hidden}
+.brand{background:url('/assets/home-reference.png') no-repeat;background-size:1122px 1402px;background-position:-64px -42px;width:145px;height:108px}
 .hero{height:auto;aspect-ratio:1122/318;background:url('/assets/home-reference.png') no-repeat;background-size:100% auto;background-position:0 13.284%}
 .hero>img{display:none}
 .heropanel{background:linear-gradient(110deg,#f8f9fa 65%,#e6edf2);border-radius:0 0 28% 0;width:54%;pointer-events:none}
