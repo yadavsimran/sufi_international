@@ -1,0 +1,9 @@
+.manpower-carousel{margin-top:18px;min-width:0}
+.manpower-controls{display:flex;justify-content:flex-end;margin-bottom:12px}.manpower-controls button{display:flex;align-items:center;gap:7px;border:1px solid #dce7df;border-radius:6px;background:#f5f9f5;color:#075c24;padding:8px 12px;font-size:14px;min-height:40px}
+.manpower-window{overflow:hidden;width:100%;border-radius:14px}.manpower-window:focus-visible{outline:2px solid #08713a;outline-offset:4px}
+.manpower-track{display:flex;width:max-content;animation:manpower-loop 32s linear infinite}
+.manpower-carousel .manpower-grid{display:flex;flex:none;width:max-content;gap:16px;padding:0 16px 0 0;margin:0;list-style:none}
+.manpower-carousel .manpower-grid li{width:160px;flex:0 0 160px;padding:18px 10px}
+.manpower-carousel:hover .manpower-track,.manpower-carousel:focus-within .manpower-track,.manpower-carousel.is-paused .manpower-track{animation-play-state:paused}
+@keyframes manpower-loop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.manpower-track{animation:none;width:100%;display:block}.manpower-carousel .manpower-grid{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;padding:0}.manpower-carousel .manpower-grid li{width:auto}.manpower-carousel .manpower-grid[aria-hidden=true],.manpower-controls{display:none}.manpower-window{overflow:visible}}
