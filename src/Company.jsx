@@ -9,7 +9,7 @@ export function useCompanyPage(){
  return company;
 }
 const team=[['Mr. Bindeshwar Ray','Managing Director',null,null],['Mr. Indrajeet Yadav','Director',null,null],['Mr. Amit Adhikari','Business Development Manager',null,null],['Mr. Bishwajit Ray','Flight & Deployment Coordinator',null,null]];
-const teamPhotos=['bindeshwar-ray-updated.png','indrajeet-yadav-updated.png','amit-adhikari.jpg','bishwajit-ray.jpg'];
+const teamPhotos=['bindeshwar-ray-latest.png','indrajeet-yadav-updated.png','amit-adhikari.jpg','bishwajit-ray.jpg'];
 export default function Company(){return <main className="company-main">
  <section className="company-banner"><div className="company-banner-text"><h1>About Us</h1><nav aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><span>Company</span><span>/</span><strong>About Us</strong></nav></div></section>
  <div className="wrap company-content"><section aria-labelledby="who-title"><h2 id="who-title">Who We Are</h2><p className="company-intro"><strong>Sufi International Services Pvt. Ltd.</strong> is a Nepal-based manpower recruitment company connecting qualified Nepalese talent with reputable international employers through ethical, professional, and transparent recruitment services. We serve as a trusted bridge between skilled, hardworking Nepalese professionals and global employment opportunities, ensuring the right people for the right roles across various sectors.</p></section>
