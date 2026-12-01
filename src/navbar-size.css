@@ -1,10 +1,10 @@
-/* Match the reference site's 68px navigation row. */
-.site .nav{height:68px}
-.site .nav .brand{height:60px}
-.site .nav .brandlogo{width:67px;height:60px}
+/* Shared navigation proportions with room for the larger logo. */
+.site .nav{height:88px}
+.site .nav .brand{height:80px}
+.site .nav .brandlogo{width:90px;height:80px}
 .site .navline{height:34px}
 .site .nav nav{font-size:16px}
 .site .nav .contactbtn{min-height:44px;padding:10px 18px}
 @media(min-width:701px) and (max-width:1100px){.site .nav nav{font-size:14px}.site .nav .contactbtn{padding:10px;font-size:14px}}
-@media(max-width:700px){.site .nav{height:68px}.site .nav .brand{height:60px;width:76px}.site .nav .brandlogo{width:67px;height:60px}.site .nav nav{top:68px;font-size:16px}.site .nav>.contactbtn{padding:10px 12px;font-size:14px}}
+@media(max-width:700px){.site .nav{height:84px}.site .nav .brand{height:76px;width:90px}.site .nav .brandlogo{width:85px;height:76px}.site .nav nav{top:84px;font-size:16px}.site .nav>.contactbtn{padding:10px 12px;font-size:14px}}
 @media(max-width:350px){.site .nav>.contactbtn{padding:10px;font-size:13px}}
