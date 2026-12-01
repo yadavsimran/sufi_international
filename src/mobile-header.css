@@ -1,7 +1,10 @@
 @media(max-width:700px){
- .site .nav{gap:10px;height:100px;min-height:100px;padding-top:12px;padding-bottom:12px;align-items:center}
- .site>header{top:0;padding-top:env(safe-area-inset-top,0px);align-self:stretch;overflow:visible;transform:translateZ(0);backface-visibility:hidden;will-change:transform;box-shadow:none;contain:layout style}
- html{scroll-padding-top:calc(100px + env(safe-area-inset-top,0px))}
+ .site .nav{gap:10px;height:88px;min-height:88px;padding-top:6px;padding-bottom:6px;align-items:center}
+ .site>header{position:relative;top:0;padding-top:env(safe-area-inset-top,0px);align-self:stretch;overflow:visible;box-shadow:none}
+ .site>header.mobile-pinned{position:fixed;inset:0 0 auto;z-index:50;transform:translateZ(0)}
+ .mobile-header-spacer{height:calc(88px + env(safe-area-inset-top,0px));flex:none;order:0}
+ .contact-page .mobile-header-spacer{order:1}
+ html{scroll-padding-top:calc(88px + env(safe-area-inset-top,0px))}
  .site .nav .brand{order:0;margin-right:auto}
  .site .nav>.contactbtn{display:inline-flex;order:1;align-items:center;justify-content:center;min-height:44px;gap:6px;padding:10px 12px;font-size:14px;white-space:nowrap;flex:none}
  .site .nav>.contactbtn svg{width:16px;height:16px}
