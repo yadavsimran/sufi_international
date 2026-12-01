@@ -1,4 +1,7 @@
 /* Shared site chrome: identical at each viewport size on every page. */
+.site>header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 8px #073b2a0a}
+html{scroll-padding-top:107px}
+@media(max-width:700px){html{scroll-padding-top:78px}.site .nav nav.open{max-height:calc(100dvh - 78px);overflow-y:auto;overscroll-behavior:contain}}
 .site .wrap{max-width:1280px;padding-left:40px;padding-right:40px}
 .site .topinner{height:40px;font-size:14px}
 .site .nav{height:107px;gap:34px}
