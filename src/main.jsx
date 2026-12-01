@@ -17,7 +17,6 @@ import './feature-cards.css';
 import './mobile-contact.css';
 import './logo.css';
 import Footer from './Footer.jsx';
-import './navbar-size.css';
 import CountUp from './CountUp.jsx';
 import Company, {useCompanyPage} from './Company.jsx';
 
