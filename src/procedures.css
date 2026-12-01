@@ -4,7 +4,7 @@
 .procedures-banner h1{font:700 clamp(32px,4.2vw,60px)/1.15 Georgia,serif;color:#073b2a;margin:0 0 16px;letter-spacing:-.025em}
 .procedures-banner nav{display:flex;gap:12px;flex-wrap:wrap;font-size:16px}.procedures-banner strong{color:#c4161c}
 .procedures-content{padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(48px,5vw,72px)}.procedures-content h2{line-height:1.25}.procedures-intro{font-size:16px;line-height:1.75;margin:18px 0 36px;max-width:90ch}
-.process-timeline{--step-gap:26px;list-style:none;padding:0;margin:0;display:grid;gap:var(--step-gap);counter-reset:process}
+.process-timeline{--step-gap:26px;list-style:none;padding:0;margin:0 auto;width:100%;max-width:960px;display:grid;gap:var(--step-gap);counter-reset:process}
 .process-timeline li{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:28px;align-items:center}
 .process-timeline li:not(:last-child):before{content:'';position:absolute;left:31px;top:50%;height:calc(100% + var(--step-gap));width:3px;background:#13711d;z-index:0}
 .process-number{position:relative;z-index:1;width:40px;height:40px;margin:auto;display:grid;place-items:center;border-radius:50%;background:#086514;color:white;font-size:20px;font-weight:800}
