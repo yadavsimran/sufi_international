@@ -16,6 +16,7 @@ import Services from './Services.jsx';
 import './feature-cards.css';
 import './mobile-contact.css';
 import './logo.css';
+import Footer from './Footer.jsx';
 import Company, {useCompanyPage} from './Company.jsx';
 
 const A='/assets/';
@@ -28,7 +29,7 @@ function App(){const [menu,setMenu]=useState(false);const [company,setCompany]=u
   <Services/>
   <section id="opportunities" className="opportunities"><h2>Job Opportunities</h2><div className="jobgrid">{jobs.map(([name,img,Icon])=><a href="#contact" className="job" key={name}><img src={A+img} alt={`${name} work opportunity`}/><span className="joblabel"><Icon size={32}/><strong>{name}</strong></span></a>)}</div></section>
   <section id="why-sufi" className="why"><h2>Why Choose Sufi?</h2><div className="whygrid"><article><UsersRound/><div><h3>Extensive HR Database</h3><p>A wide and diverse pool of qualified candidates across multiple sectors.</p></div></article><article><TrendingUp/><div><h3>Continuous HR Tracking</h3><p>Systematic follow-up and support throughout the recruitment process.</p></div></article><article><GraduationCap/><div><h3>Training and Development</h3><p>Skill enhancement and pre-departure training to meet international standards.</p></div></article></div></section></div></main>
-  <footer id="contact"><div className="wrap footinner"><a href="https://maps.google.com/?q=Sinamangal-9+Kathmandu+Nepal" target="_blank" rel="noreferrer"><MapPin fill="currentColor"/> Sinamangal-9, Kathmandu, Nepal</a><a href="tel:+97714469691"><Phone fill="currentColor"/> +977-1-4469691, 4469692</a><a href="mailto:info@sufiinternationalservices.com"><Mail/> info@sufiinternationalservices.com</a></div></footer>
+  <Footer/>
   {contact&&<Contact/>}
   {companyPage&&<Company/>}
   </div>}
