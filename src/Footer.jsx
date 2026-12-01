@@ -1,7 +1,6 @@
 import React, {useEffect,useRef,useState} from 'react';
 import {MapPin,Phone,Mail,X} from 'lucide-react';
 import './footer.css';
-import './mobile-footer.css';
 
 export default function Footer(){
  const dialog=useRef(null);const [panel,setPanel]=useState('');
