@@ -17,4 +17,4 @@
 .team-photo.team-photo-1{background-image:url('/assets/indrajeet-yadav.png');background-size:cover;background-position:center 25%}
 .team-photo.team-photo-2{background-image:url('/assets/amit-adhikari.jpg');background-size:contain;background-position:center;background-color:#fff}
 .team-photo.team-photo-3{background-image:url('/assets/bishwajit-ray.jpg');background-size:contain;background-position:center;background-color:#fff}
-.team-portrait{aspect-ratio:252/157;display:flex;align-items:stretch;justify-content:center;padding:12px;background:#edf5ef;border-bottom:1px solid #dce7df;overflow:hidden}.team-portrait img{display:block;max-width:100%;width:100%;min-height:0;object-fit:contain}
+.team-portrait{aspect-ratio:252/157;position:relative;display:flex;align-items:center;justify-content:center;padding:0;background:#e8eaec;border-bottom:1px solid #dce2df;overflow:hidden}.team-portrait img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
