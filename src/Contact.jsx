@@ -4,22 +4,43 @@ import {UserRound, Mail, Phone, Layers, MessageSquare, Send, MapPin, Navigation}
 const officeName = 'Sufi International Services Pvt. Ltd.';
 const officeAddress = 'Manpower Bazaar, Sinamangal-9, Kathmandu, Nepal';
 const officeDestination = encodeURIComponent(`${officeName}, ${officeAddress}`);
+// Web3Forms access keys are public identifiers for a form.
+const web3FormsAccessKey = 'f0f8525e-7d46-4b43-b04c-980665ed94fb';
 
 export default function Contact(){
   const [notice,setNotice]=useState('');
-  function submit(event){
+  const [sending,setSending]=useState(false);
+  async function submit(event){
     event.preventDefault();
-    const values=new FormData(event.currentTarget);
-    const subject=encodeURIComponent(values.get('topic'));
-    const body=encodeURIComponent(`Name: ${values.get('name')}\nEmail: ${values.get('email')}\nPhone: ${values.get('phone')}\n\n${values.get('message')}`);
-    window.location.href=`mailto:info@sufiinternationalservices.com?subject=${subject}&body=${body}`;
-    setNotice('Your email app will open with your message. Please send it there to complete your inquiry.');
+    if (sending) return;
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    values.set('access_key', web3FormsAccessKey);
+    values.set('subject', 'New enquiry from the Sufi International website');
+    setSending(true);
+    setNotice('Sending your message…');
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {Accept: 'application/json'},
+        body: values,
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error('Form submission failed');
+      form.reset();
+      setNotice('Your message was sent. Thank you for contacting us.');
+    } catch {
+      setNotice('We couldn’t send your message. Please try again or email info@sufiintlservice.com.');
+    } finally {
+      setSending(false);
+    }
   }
   return <main className="contact-main">
     <section className="contact-banner" aria-labelledby="contact-title"><div className="contact-banner-copy"><h1 id="contact-title">Contact <em>Us</em></h1><p><a href="#home">Home</a><span>/</span><span>Contact Us</span></p></div></section>
     <div className="contact-content wrap">
     <section><h2>Reach Out to Us</h2><p className="contact-intro">Are you an employer or company looking to recruit qualified and reliable talent from Nepal? Get in touch with us to discuss your manpower requirements, hiring plans, or any related inquiries.</p>
       <form onSubmit={submit}>
+        <input type="checkbox" name="botcheck" hidden tabIndex={-1} />
         <div className="contact-fields">
           <label className="contact-field"><span><UserRound/></span><input name="name" autoComplete="name" placeholder="Your Name" aria-label="Your Name" required/></label>
           <label className="contact-field"><span><Mail/></span><input type="email" name="email" autoComplete="email" placeholder="Email Address" aria-label="Email Address" required/></label>
@@ -27,7 +48,7 @@ export default function Contact(){
           <label className="contact-field"><span><Layers/></span><input name="topic" placeholder="Topics" aria-label="Topics" required/></label>
           <label className="contact-field message-field"><span><MessageSquare/></span><textarea name="message" placeholder="Write Message" aria-label="Write Message" required/></label>
         </div>
-        <button className="send-message" type="submit"><Send size={24}/> SEND MESSAGE</button>
+        <button className="send-message" type="submit" disabled={sending}><Send size={24}/> {sending ? 'SENDING…' : 'SEND MESSAGE'}</button>
         {notice&&<p className="form-notice" role="status">{notice}</p>}
       </form>
     </section>
