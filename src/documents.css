@@ -14,17 +14,18 @@
   background:#f5f8f6;
 }
 .registration-card > svg{flex:none;color:#08713a}
-.registration-card h3,.registration-card p{margin:0 0 8px}
+.registration-card p{margin:0 0 8px}
 .registration-card dl{display:flex;flex-wrap:wrap;gap:12px 28px;margin:16px 0}
 .registration-card dt{font-weight:700}
 .registration-card dd{margin:4px 0 0}
 .certificate-link{color:#084c28;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.certificate-preview{max-width:760px;margin:24px auto 0}
+.certificate-preview h3{margin:0 0 12px;color:#073b2a}
+.certificate-preview a{display:block;border-radius:8px;cursor:zoom-in}
 .certificate-scan{
   display:block;
   width:100%;
-  max-width:760px;
   height:auto;
-  margin:24px auto 0;
   border:1px solid #dce8df;
   border-radius:8px;
 }

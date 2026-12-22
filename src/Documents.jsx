@@ -28,7 +28,6 @@ export default function Documents(){
       <article className="registration-card">
         <FileText aria-hidden="true" />
         <div>
-          <h3>Certificate of Incorporation</h3>
           <p>Issued by Nepal’s Office of the Company Registrar.</p>
           <dl>
             <div><dt>Registration number</dt><dd>58675/065/066</dd></div>
@@ -37,13 +36,18 @@ export default function Documents(){
           <a className="certificate-link" href={incorporationCertificate} target="_blank" rel="noopener noreferrer">View Certificate</a>
         </div>
       </article>
-      <img
-        className="certificate-scan"
-        src={incorporationCertificate}
-        alt="Certificate of Incorporation for Sufi International Services Pvt. Ltd., issued on 19 December 2008"
-        width="2340"
-        height="3020"
-      />
+      <div className="certificate-preview">
+        <h3>Certificate of Incorporation</h3>
+        <a href={incorporationCertificate} target="_blank" rel="noopener noreferrer" aria-label="Open the full-size Certificate of Incorporation in a new tab">
+          <img
+            className="certificate-scan"
+            src={incorporationCertificate}
+            alt="Certificate of Incorporation for Sufi International Services Pvt. Ltd., issued on 19 December 2008"
+            width="2340"
+            height="3020"
+          />
+        </a>
+      </div>
     </section>
     <section aria-labelledby="recruitment-documents-title">
       <h2 id="recruitment-documents-title">Recruitment Documents</h2>
