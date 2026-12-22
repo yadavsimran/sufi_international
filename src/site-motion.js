@@ -15,13 +15,19 @@ export default function useSiteMotion(page){
     }, {threshold: 0.12});
 
     const sections = document.querySelectorAll(
-      '#home .services-section, #home .opportunities, #home .why, .company-values, #team-section, .demand-section, .footer-columns > *, .footer-bottom'
+      '#home .services-section, #home .opportunities, #home .why, .company-values, #team-section, .demand-section'
     );
     sections.forEach(section => {
       if (!section.classList.contains('section-entered') && section.getBoundingClientRect().top >= window.innerHeight) {
         observer.observe(section);
       }
     });
-    return () => observer.disconnect();
+    const footerSections = document.querySelectorAll('.site-footer :is(.footer-columns > *, .footer-bottom)');
+    footerSections.forEach(section => observer.observe(section));
+
+    return () => {
+      observer.disconnect();
+      footerSections.forEach(section => section.classList.remove('section-entered'));
+    };
   }, [page]);
 }
