@@ -20,12 +20,12 @@ export default function Demands(){return <main className="demands-main"><section
       </div>
       <div className="past-demand-documents">
         {[
-          ['Demand Letter', 'larsen-toubro-demand-letter-2015.jpg'],
-          ['Guarantee Letter', 'larsen-toubro-guarantee-letter-2015.jpg'],
-        ].map(([title, file]) => (
+          ['Demand Letter', 'larsen-toubro-demand-letter-2015.jpg', 2224, 2947],
+          ['Guarantee Letter', 'larsen-toubro-guarantee-letter-2015.jpg', 2294, 2977],
+        ].map(([title, file, width, height]) => (
           <a key={file} href={`/assets/${file}`} target="_blank" rel="noopener noreferrer" aria-label={`Open the full-size ${title} in a new tab`}>
             <span>{title}</span>
-            <img src={`/assets/${file}`} alt={`${title} from Larsen & Toubro Limited, dated 9 September 2015`} width="2550" height="3508" loading="lazy" />
+            <img src={`/assets/${file}`} alt={`${title} from Larsen & Toubro Limited, dated 9 September 2015`} width={width} height={height} loading="lazy" />
           </a>
         ))}
       </div>
