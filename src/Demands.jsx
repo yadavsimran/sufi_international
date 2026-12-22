@@ -1,6 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {HardHat,Settings,ConciergeBell,Sprout,Truck,Brush,UsersRound,Globe2,Fuel,Map} from 'lucide-react';
 import './demands.css';
+import DocumentScan from './DocumentScan.jsx';
 const categories=[['Construction',HardHat],['Manufacturing',Settings],['Hospitality',ConciergeBell],['Agriculture',Sprout],['Logistics',Truck],['Housekeeping',Brush],['Others',UsersRound]];
 const regions=[
  {name:'Europe',Icon:Globe2,countries:[['Germany','de'],['Italy','it'],['Poland','pl'],['Romania','ro'],['Croatia','hr']]},
@@ -23,10 +24,7 @@ export default function Demands(){return <main className="demands-main"><section
           ['Power of Attorney (2015)', 'larsen-toubro-power-of-attorney-2015.jpg', 2237, 2930],
           ['Recruitment Agreement (2015)', 'larsen-toubro-recruitment-agreement-2015.jpg', 2175, 2896],
         ].map(([title, file, width, height]) => (
-          <a key={file} href={`/assets/${file}`} target="_blank" rel="noopener noreferrer" aria-label={`Open the full-size ${title} in a new tab`}>
-            <span>{title}</span>
-            <img src={`/assets/${file}`} alt={`${title} from Larsen & Toubro Limited, dated 9 September 2015`} width={width} height={height} loading="lazy" />
-          </a>
+          <DocumentScan key={file} title={title} file={file} alt={`${title} from Larsen & Toubro Limited, dated 9 September 2015`} width={width} height={height} showTitle />
         ))}
       </div>
     </article>

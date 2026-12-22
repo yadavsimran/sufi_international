@@ -1,5 +1,6 @@
 import React, {useEffect,useState} from 'react';
 import './company.css';
+import DocumentScan from './DocumentScan.jsx';
 export function useCompanyPage(){
  const [hash,setHash]=useState(location.hash);
  useEffect(()=>{const update=()=>setHash(location.hash);window.addEventListener('hashchange',update);return()=>window.removeEventListener('hashchange',update)},[]);
@@ -12,9 +13,7 @@ function CredentialPreview({title, file, width, height, children}){
  return <article className="credential-preview">
   <h3>{title}</h3>
   <p>{children}</p>
-  <a href={`/assets/${file}`} target="_blank" rel="noopener noreferrer" aria-label={`Open the full-size ${title} in a new tab`}>
-   <img src={`/assets/${file}`} alt={`Scan of the ${title} issued to Sufi International Services Pvt. Ltd.`} width={width} height={height} loading="lazy" />
-  </a>
+  <DocumentScan title={title} file={file} alt={`Scan of the ${title} issued to Sufi International Services Pvt. Ltd.`} width={width} height={height} />
  </article>;
 }
 
