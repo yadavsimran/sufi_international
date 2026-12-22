@@ -1,6 +1,6 @@
 /* Render the hero copy as crisp text, with only its CTA accepting clicks. */
 .hero{background:#f5f7f9}
-.hero>img{display:block;position:absolute;inset:0 0 0 auto;width:56%;height:100%;object-fit:cover;object-position:center 23%}
+.hero>img{display:block;position:absolute;inset:0 0 0 auto;width:56%;height:100%;object-fit:cover;object-position:right center}
 .hero .heropanel{pointer-events:none}
 .hero .greenbtn{pointer-events:auto}
 @media(max-width:700px){
