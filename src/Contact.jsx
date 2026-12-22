@@ -18,7 +18,7 @@ export default function Contact(){
   return <main className="contact-main">
     <section className="contact-banner" aria-labelledby="contact-title"><div className="contact-banner-copy"><h1 id="contact-title">Get in <em>Touch</em></h1><p><a href="#home">Home</a><span>/</span><span>Get in Touch</span></p></div></section>
     <div className="contact-content wrap">
-    <section><h2>Reach Out to Us</h2><p className="contact-intro">Are you an employer or company looking to recruit qualified and reliable talent from Nepal? Get in touch with us to discuss<br className="desktop-break"/> your manpower requirements, hiring plans, or any related inquiries.</p>
+    <section><h2>Reach Out to Us</h2><p className="contact-intro">Are you an employer or company looking to recruit qualified and reliable talent from Nepal? Get in touch with us to discuss your manpower requirements, hiring plans, or any related inquiries.</p>
       <form onSubmit={submit}>
         <div className="contact-fields">
           <label className="contact-field"><span><UserRound/></span><input name="name" autoComplete="name" placeholder="Your Name" aria-label="Your Name" required/></label>
