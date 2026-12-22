@@ -12,7 +12,7 @@ export default function Contact(){
     setNotice('Your email app will open with your message. Please send it there to complete your inquiry.');
   }
   return <main className="contact-main">
-    <section className="contact-banner" aria-label="Get in Touch — handshake"><div className="contact-banner-copy"><h1>Get in <em>Touch</em></h1><p><a href="#home">Home</a><span>/</span><span>Get in Touch</span></p></div></section>
+    <section className="contact-banner" aria-labelledby="contact-title"><div className="contact-banner-copy"><h1 id="contact-title">Get in <em>Touch</em></h1><p><a href="#home">Home</a><span>/</span><span>Get in Touch</span></p></div></section>
     <section className="contact-content wrap"><h2>Reach Out to Us</h2><p className="contact-intro">Are you an employer or company looking to recruit qualified and reliable talent from Nepal? Get in touch with us to discuss<br className="desktop-break"/> your manpower requirements, hiring plans, or any related inquiries.</p>
       <form onSubmit={submit}>
         <div className="contact-fields">
