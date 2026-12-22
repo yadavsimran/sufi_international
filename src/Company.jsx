@@ -32,7 +32,7 @@ export default function Company(){return <main className="company-main">
    <CredentialPreview title="Certificate of Incorporation" file="certificate-of-incorporation.jpg" width={2006} height={2388}>
     Registration no. 58675/065/066 · Incorporated on <time dateTime="2008-12-19">19 December 2008</time>
    </CredentialPreview>
-   <CredentialPreview title="Foreign Employment Licence" file="foreign-employment-licence.jpg" width={2550} height={3508}>
+   <CredentialPreview title="Foreign Employment Licence" file="foreign-employment-licence.jpg" width={2262} height={2806}>
     Department of Foreign Employment · Licence no. 796/065/066
    </CredentialPreview>
   </div>
