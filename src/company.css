@@ -29,7 +29,7 @@
  margin-top:20px;
 }
 .credential-preview{display:flex;flex-direction:column}
-.credential-preview h3{margin:0;color:#073b2a}
+.credential-preview h3{margin:0;color:#c4161c}
 .credential-preview p{margin:8px 0 12px;line-height:1.6}
 .credential-preview a{
  display:block;
