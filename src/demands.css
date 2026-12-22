@@ -28,18 +28,6 @@
 .demand-directory-card ul{margin:0;padding:12px 16px 16px 36px;line-height:1.6;overflow-wrap:anywhere}
 .demand-directory-card li + li{margin-top:4px}
 .demand-directory-card li::marker{color:#08713a}
-.recruitment-card-body{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
-  align-items:center;
-  gap:8px;
-  padding-inline-end:14px;
-}
-.recruitment-card-body > svg{
-  width:clamp(36px,5vw,68px);
-  height:auto;
-  color:#08713a;
-}
 @media(max-width:700px){
   .demands-banner{background:none}
   .demands-banner-photo{display:block;position:static;width:100%;height:auto;object-fit:cover}
@@ -50,7 +38,6 @@
   .demands-content h2{font-size:28px}
   .demand-section{margin-top:32px}
   .recruitment-columns,.client-countries{grid-template-columns:minmax(0,1fr);gap:16px}
-  .recruitment-card-body > svg{width:56px}
 }
 
 .past-demand{
