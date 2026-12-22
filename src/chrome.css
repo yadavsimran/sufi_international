@@ -8,10 +8,28 @@ html{scroll-padding-top:107px}
 .site .brand{width:145px;height:100px;flex:none;background-size:1122px 1402px;background-position:-64px -42px}
 .site .contactbtn{background:#c4161c;padding:12px 19px;font-size:16px}
 .site .nav nav>a,.site .dropdown>button{border-bottom:3px solid transparent}
-.site .nav nav .active{color:#d0121b;border-bottom-color:#d0121b}
-.site .nav nav > a:focus-visible,.site .nav nav .dropdown > button:focus-visible{border-bottom-color:#d0121b}
-@media(hover:hover){
-  .site .nav nav > a:hover,.site .nav nav .dropdown > button:hover{border-bottom-color:#d0121b}
+.site .nav nav .active{color:#d0121b;border-bottom-color:transparent}
+@media(min-width:701px){
+  .site .nav nav{position:relative}
+  .site .nav nav::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:var(--underline-width,0px);
+    height:3px;
+    background:#d0121b;
+    opacity:var(--underline-opacity,0);
+    transform:translate(var(--underline-x,0px),var(--underline-y,0px));
+    pointer-events:none;
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .site .nav nav::after{transition:transform .24s ease,width .24s ease,opacity .15s ease}
+    .site .nav nav > a,.site .nav nav .dropdown > button{transition:color .15s ease}
+  }
+  @media(hover:hover){
+    .site .nav nav > a:hover,.site .nav nav .dropdown > button:hover{color:#d0121b}
+  }
 }
 .site .footinner{min-height:96px;gap:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap}
 .site .footinner a{font-size:15px;gap:15px}
