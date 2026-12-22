@@ -37,6 +37,13 @@ export default function Documents(){
           <a className="certificate-link" href={incorporationCertificate} target="_blank" rel="noopener noreferrer">View Certificate</a>
         </div>
       </article>
+      <img
+        className="certificate-scan"
+        src={incorporationCertificate}
+        alt="Certificate of Incorporation for Sufi International Services Pvt. Ltd., issued on 19 December 2008"
+        width="2340"
+        height="3020"
+      />
     </section>
     <section aria-labelledby="recruitment-documents-title">
       <h2 id="recruitment-documents-title">Recruitment Documents</h2>
