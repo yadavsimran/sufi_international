@@ -15,11 +15,20 @@ export default function Demands(){return <main className="demands-main"><section
       <div>
         <h3>Larsen &amp; Toubro, Qatar (2015)</h3>
         <p>This demand letter requested 430 workers across seven trades and labour roles, including carpenters, masons, electricians, and drivers.</p>
-        <p><strong>Historical recruitment request.</strong> This letter is provided for reference only.</p>
+        <p>The accompanying guarantee letter states that workers recruited through Sufi would work only for Larsen &amp; Toubro in Doha during their contracts.</p>
+        <p><strong>Historical recruitment request.</strong> These documents are provided for reference only.</p>
       </div>
-      <a href="/assets/larsen-toubro-demand-letter-2015.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size 2015 Larsen &amp; Toubro demand letter in a new tab">
-        <img src="/assets/larsen-toubro-demand-letter-2015.jpg" alt="Demand letter from Larsen &amp; Toubro Limited, dated 9 September 2015" width="2550" height="3508" loading="lazy" />
-      </a>
+      <div className="past-demand-documents">
+        {[
+          ['Demand Letter', 'larsen-toubro-demand-letter-2015.jpg'],
+          ['Guarantee Letter', 'larsen-toubro-guarantee-letter-2015.jpg'],
+        ].map(([title, file]) => (
+          <a key={file} href={`/assets/${file}`} target="_blank" rel="noopener noreferrer" aria-label={`Open the full-size ${title} in a new tab`}>
+            <span>{title}</span>
+            <img src={`/assets/${file}`} alt={`${title} from Larsen & Toubro Limited, dated 9 September 2015`} width="2550" height="3508" loading="lazy" />
+          </a>
+        ))}
+      </div>
     </article>
   </section>
 </div></main>}
