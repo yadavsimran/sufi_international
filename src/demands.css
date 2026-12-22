@@ -8,3 +8,20 @@
 .region-list{display:grid;gap:22px;margin-top:26px}.region-card{display:grid;grid-template-columns:240px minmax(0,1fr);border:1px solid #dce2df;border-radius:20px;overflow:hidden;min-height:120px}.region-heading{display:flex;align-items:center;gap:22px;background:linear-gradient(110deg,#f0f7ed,#eef5ed);padding:24px;color:#086315}.region-heading svg{flex:none}.region-heading h3{font:700 28px/1.15 Georgia,serif;color:#073b2a;margin:0}.country-list{display:flex;align-items:center;justify-content:space-evenly;list-style:none;padding:20px 8px;margin:0;gap:6px}.country-list li{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px;font-size:14px;line-height:1.5;min-width:0}.country-list li+li{border-left:1px solid #dce2df}.country-list img{width:32px;height:32px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 1px #0001;flex:none}
 @media(max-width:1050px){.manpower-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.region-card{grid-template-columns:190px minmax(0,1fr)}.region-heading{padding:20px;gap:14px}.region-heading h3{font-size:25px}.region-heading svg{width:36px}.country-list{flex-wrap:wrap;justify-content:flex-start;padding:16px;gap:14px}.country-list li{border:0!important;padding:4px}}
 @media(max-width:700px){.demands-banner{background:none}.demands-banner-photo{display:block;position:static;width:100%;height:auto;object-fit:cover}.demands-banner-copy{position:relative;inset:auto;width:100%;padding:24px 20px;border-radius:0}.demands-banner h1{font-size:36px}.demands-banner nav{font-size:14px}.demands-content{padding-top:32px;padding-bottom:48px}.demands-content h2{font-size:28px}.demand-section{margin-top:32px}.manpower-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.manpower-grid li{padding:16px 10px}.manpower-grid h3{font-size:15px}.region-card{grid-template-columns:minmax(0,1fr);border-radius:16px}.region-heading{padding:18px 20px}.region-heading h3{font-size:26px}.country-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:22px 20px}.country-list li{justify-content:flex-start;font-size:14px;gap:10px}.country-list img{width:28px;height:28px}}
+
+.past-demand{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,240px);
+ align-items:start;
+ gap:24px;
+ margin-top:20px;
+ padding:clamp(16px,3vw,28px);
+ border:1px solid #dce2df;
+ border-radius:14px;
+ background:#f8faf8;
+}
+.past-demand h3{margin:0;color:#c4161c}
+.past-demand p{line-height:1.65;margin:10px 0 0}
+.past-demand a{display:block;max-width:240px;border:1px solid #dce2df;border-radius:8px;overflow:hidden;cursor:zoom-in}
+.past-demand img{display:block;width:100%;height:auto}
+@media(max-width:700px){.past-demand{grid-template-columns:minmax(0,1fr)}}
