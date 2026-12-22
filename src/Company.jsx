@@ -37,5 +37,13 @@ export default function Company(){return <main className="company-main">
    </CredentialPreview>
   </div>
  </section>
+ <section id="achievements" aria-labelledby="achievements-title">
+  <h2 id="achievements-title">Achievements</h2>
+  <div className="credential-previews">
+   <CredentialPreview title="Letter of Appreciation" file="simplex-letter-of-appreciation.jpg" width={2251} height={2898}>
+    Simplex Infrastructures Limited in Doha, Qatar, thanked Sufi International for its reliable and prompt support in recruiting Nepali workers for its projects.
+   </CredentialPreview>
+  </div>
+ </section>
  <section id="team-section" aria-labelledby="team-title"><h2 id="team-title">Meet Our Team</h2><div className="team-grid">{team.map(([name,role],index)=><article className="team-card" key={name}><div className="team-portrait"><img src={`/assets/${teamPhotos[index]}`} alt={name}/></div><div className="team-details"><h3>{name}</h3><p className="team-role">{role}</p></div></article>)}</div></section>
  </div></main>}
