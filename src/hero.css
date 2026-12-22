@@ -1,11 +1,17 @@
 /* Render the hero copy as crisp text, with only its CTA accepting clicks. */
 .hero{background:#f5f7f9}
-.hero>img{display:block;position:absolute;inset:0 0 0 auto;width:56%;height:100%;object-fit:cover;object-position:right center}
+.hero-photos{position:absolute;inset:0 0 0 auto;width:56%;height:100%}
+.hero-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;opacity:0;transition:opacity .4s ease}
+.hero-photos img.is-current{opacity:1}
+.hero-photos button{position:absolute;right:12px;bottom:12px;z-index:1;min-height:44px;padding:8px 14px;border:1px solid #fff;border-radius:6px;background:#073b2a;color:#fff;font-size:14px}
+.hero-photos button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.hero-photos img{transition:none}}
 .hero .heropanel{pointer-events:none}
 .hero .greenbtn{pointer-events:auto}
 @media(max-width:700px){
  .hero{height:auto;aspect-ratio:auto;padding:0;background:#f5f7f9}
- .hero>img{position:static;width:100%;height:auto}
+ .hero-photos{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:3/2;background:#edf2f5}
+ .hero-photos img{object-fit:contain;object-position:center}
  .hero .heropanel{position:relative;inset:auto;width:100%;height:auto;border-radius:0;padding:25px 20px;background:#f5f7f9}
  .hero .herotext,.hero .herotext:focus-within{margin:0;padding:0;opacity:1;background:none}
  .hero h1{font-size:clamp(30px,7.2vw,46px)}
