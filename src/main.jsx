@@ -24,10 +24,11 @@ import Company, {useCompanyPage} from './Company.jsx';
 import Procedures, {useProceduresPage} from './Procedures.jsx';
 import Demands, {useDemandsPage} from './Demands.jsx';
 import './page-banners.css';
+import Documents, {useDocumentsPage} from './Documents.jsx';
 
 const A='/assets/';
 const jobs=[['Agriculture','agriculture-new.jpg',Sprout],['Construction','hero-worker.jpg',HardHat],['Hospitality','hospitality-new.jpg',ConciergeBell],['Manufacturing','manufacturing.jpg',Settings]];
-function App(){const [menu,setMenu]=useState(false);const [company,setCompany]=useState(false);const contact=useContactRoute();const companyPage=useCompanyPage();const proceduresPage=useProceduresPage();const demandsPage=useDemandsPage();const close=()=>{setMenu(false);setCompany(false)};useSiteMotion(contact ? 'contact' : companyPage ? 'company' : proceduresPage ? 'procedures' : demandsPage ? 'demands' : 'home');return <div className={contact?'site contact-page':companyPage?'site company-page':proceduresPage?'site procedures-page':demandsPage?'site demands-page':'site'}>
+function App(){const [menu,setMenu]=useState(false);const [company,setCompany]=useState(false);const contact=useContactRoute();const companyPage=useCompanyPage();const proceduresPage=useProceduresPage();const demandsPage=useDemandsPage();const documentsPage=useDocumentsPage();const close=()=>{setMenu(false);setCompany(false)};useSiteMotion(contact ? 'contact' : companyPage ? 'company' : proceduresPage ? 'procedures' : demandsPage ? 'demands' : documentsPage ? 'documents' : 'home');return <div className={contact?'site contact-page':companyPage?'site company-page':proceduresPage?'site procedures-page':demandsPage?'site demands-page':documentsPage?'site documents-page':'site'}>
   <div className="topbar"><div className="wrap topinner"><span><MapPin size={16} fill="currentColor"/> Sinamangal-9, Kathmandu, Nepal</span><span className="topphone"><Phone size={16} fill="currentColor"/> <a href="tel:+97714469691">+977-1-4469691, 4469692</a></span><div className="social"><a aria-label="LinkedIn" href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin/></a><a aria-label="Facebook" href="https://www.facebook.com/" target="_blank" rel="noreferrer"><Facebook/></a><a aria-label="YouTube" href="https://www.youtube.com/" target="_blank" rel="noreferrer"><Youtube/></a></div></div></div>
   <Header/>
   <main id="home"><section className="hero"><HeroPhotos/><div className="heropanel"><div className="herotext"><h1>Empowering<br/><em>Quality Workforce</em></h1><p>Connecting Nepalese talent with global opportunities.</p><a className="greenbtn" href="#demands">View Job Opportunities <ArrowRight size={18} aria-hidden="true"/></a></div></div></section>
@@ -40,5 +41,6 @@ function App(){const [menu,setMenu]=useState(false);const [company,setCompany]=u
   {companyPage&&<Company/>}
   {proceduresPage&&<Procedures/>}
   {demandsPage&&<Demands/>}
+  {documentsPage&&<Documents/>}
   </div>}
 createRoot(document.getElementById('root')).render(<App/>);
