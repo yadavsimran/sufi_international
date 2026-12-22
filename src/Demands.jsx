@@ -14,9 +14,8 @@ export default function Demands(){return <main className="demands-main"><section
     <article className="past-demand">
       <div>
         <h3>Larsen &amp; Toubro, Qatar (2015)</h3>
-        <p>This demand letter requested 430 workers across seven trades and labour roles, including carpenters, masons, electricians, and drivers.</p>
-        <p>The accompanying guarantee letter states that workers recruited through Sufi would work only for Larsen &amp; Toubro in Doha during their contracts.</p>
-        <p><strong>Historical recruitment request.</strong> These documents are provided for reference only.</p>
+        <p>Larsen &amp; Toubro requested 430 workers across seven roles for its operations in Doha. The three documents record the request, the employer’s guarantee, and Sufi’s authority to recruit.</p>
+        <p><strong>Historical recruitment request.</strong> For reference only.</p>
       </div>
       <div className="past-demand-documents">
         {[
