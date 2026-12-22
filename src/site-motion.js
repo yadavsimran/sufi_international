@@ -15,7 +15,7 @@ export default function useSiteMotion(page){
     }, {threshold: 0.12});
 
     const sections = document.querySelectorAll(
-      '#home .services-section, #home .opportunities, #home .why, .company-values, #team-section, .demand-section'
+      '#home .services-section, #home .opportunities, #home .why, #team-section, .demand-section'
     );
     sections.forEach(section => {
       if (!section.classList.contains('section-entered') && section.getBoundingClientRect().top >= window.innerHeight) {
