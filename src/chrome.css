@@ -21,8 +21,11 @@ html{scroll-padding-top:107px}
 @media(max-width:700px){.site .wrap{padding-left:20px;padding-right:20px}.site .topinner{height:38px;font-size:12px}.site .nav{height:78px}.site .brand{width:90px;height:76px;background-size:785.4px 981.4px;background-position:-45px -28px}.site .footinner{min-height:0;flex-direction:column;align-items:flex-start;padding-top:28px;padding-bottom:28px;gap:20px}.site .footinner a{font-size:14px;gap:12px;overflow-wrap:anywhere}.site .footinner a+a{border:0;padding-left:0}}
 
 @media (min-width:701px){
+  .site .navline{display:none}
   .site .nav nav{
-    justify-content:center;
-    gap:clamp(12px,2vw,28px);
+    justify-content:flex-end;
+    gap:clamp(12px,2.4vw,40px);
+    letter-spacing:.025em;
   }
+  .site .nav .dropdown > button{letter-spacing:inherit}
 }
