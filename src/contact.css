@@ -26,8 +26,7 @@
 .contact-field:focus-within{border-color:#116632;box-shadow:0 0 0 2px #11663220}
 .message-field{grid-column:1/-1;height:104px;align-items:flex-start;margin-top:5px}
 .message-field textarea{height:100%;resize:vertical;padding-top:12px;min-height:100px}
-.send-message{margin-top:20px;background:linear-gradient(120deg,#07532a,#003c20);color:white;border:1px solid #195a32;border-radius:7px;min-height:57px;padding:13px 40px;display:flex;align-items:center;gap:16px;font-weight:800;font-size:17px;box-shadow:0 1px 4px #0002}
-.send-message:hover{background:#08713a}.send-message:focus-visible{outline:3px solid #c91622;outline-offset:3px}
+.send-message{margin-top:20px;border-radius:7px;min-height:57px;padding:13px 40px;display:flex;align-items:center;gap:16px;font-weight:800;font-size:17px}
 .form-notice{font-size:15px;color:#084c28;max-width:650px}
 .contact-page .footinner{min-height:138px;gap:24px}.contact-page .footinner a{font-size:18px;gap:20px}.contact-page .footinner a+a{padding-left:4vw}
 @media(min-width:701px) and (max-width:1100px){.contact-page .nav{gap:22px}.contact-page .nav nav{font-size:14px;gap:10px}.contact-page .contactbtn{font-size:15px}.contact-page .footinner{flex-wrap:wrap;justify-content:center}.contact-page .footinner a{font-size:15px}}
@@ -58,11 +57,18 @@
   margin-top:20px;
   padding:10px 16px;
   border-radius:7px;
-  background:#084c28;
-  color:white;
   font-weight:700;
 }
-.office-directions:hover{background:#08713a}
+.contact-main :is(.send-message,.office-directions){
+  background:#fff;
+  color:#084c28;
+  border:1px solid #084c28;
+}
+@media(hover:hover){
+  .contact-main :is(.send-message,.office-directions):hover{background:#084c28;color:#fff}
+}
+.contact-main :is(.send-message,.office-directions):active{background:#084c28;color:#fff}
+.contact-main :is(.send-message,.office-directions):focus-visible{outline:2px solid #084c28;outline-offset:4px}
 .office-visit-details p{margin:12px 0 0;font-size:14px;line-height:1.5}
 .office-map{display:block;width:100%;height:100%;min-height:320px;border:0}
 @media(max-width:700px){
