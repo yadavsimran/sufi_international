@@ -28,14 +28,20 @@ export default function HeroPhotos(){
 
   return (
     <div className="hero-photos">
-      {photos.map(([file, alt], index) => (
-        <img key={file} src={`/assets/${file}`} alt={alt}
-          aria-hidden={index !== current} className={index === current ? 'is-current' : undefined}
-          fetchPriority={index === 0 ? 'high' : 'low'} />
-      ))}
-      <button type="button" onClick={() => setPlaying(value => !value)}>
-        {playing ? 'Pause photos' : 'Play photos'}
+      <button className="hero-photo-toggle" type="button"
+        aria-label={`${playing ? 'Pause' : 'Play'} slideshow. Photo ${current + 1} of ${photos.length}: ${photos[current][1]}`}
+        onClick={() => setPlaying(value => !value)}>
+        {photos.map(([file], index) => (
+          <img key={file} src={`/assets/${file}`} alt=""
+            className={index === current ? 'is-current' : undefined}
+            fetchPriority={index === 0 ? 'high' : 'low'} />
+        ))}
       </button>
+      <div className="hero-photo-dots" aria-hidden="true">
+        {photos.map(([file], index) => (
+          <span key={file} className={index === current ? 'is-current' : undefined} />
+        ))}
+      </div>
     </div>
   );
 }
