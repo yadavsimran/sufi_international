@@ -8,7 +8,7 @@
 .contact-page .brand{width:112px;height:96px;flex:none;background-size:1009.8px 1261.8px;background-position:-57px -39px}
 .contact-page nav .active{border-color:transparent;color:inherit}
 .contact-page .contactbtn{background:#d0000a;padding:13px 20px;font-size:18px}
-.contact-banner{position:relative;isolation:isolate;display:flex;align-items:stretch;min-height:clamp(155px,10.7vw,240px);background:#f6f8fa}
+.contact-banner{position:relative;isolation:isolate;display:flex;align-items:stretch;background:#f6f8fa}
 .contact-banner::before{content:'';position:absolute;inset:0 0 0 42%;z-index:-1;background:url('/assets/contact-handshake.jpg') center 40% / cover no-repeat}
 .contact-banner-copy{display:flex;flex-direction:column;justify-content:center;width:54%;padding:20px 5.55%;border-bottom-right-radius:23% 80%;background:linear-gradient(110deg,#f6f8fa,#e6eef5)}
 .contact-banner h1{font:700 clamp(36px,4vw,78px) Georgia,serif;color:#064b24;margin:0 0 8px;letter-spacing:-.03em}.contact-banner em{font-style:normal;color:#d0000a}

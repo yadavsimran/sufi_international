@@ -1,0 +1,22 @@
+@media (min-width: 701px) {
+  :is(.company-banner, .procedures-banner, .demands-banner, .contact-banner) {
+    height: max(190px, 16vw);
+  }
+}
+
+@media (max-width: 700px) {
+  :is(.company-banner-photo, .procedures-banner-photo, .demands-banner-photo),
+  .contact-banner::before {
+    aspect-ratio: 2 / 1;
+  }
+
+  :is(.company-banner-text, .procedures-banner-copy, .demands-banner-copy, .contact-banner-copy) {
+    min-height: 160px;
+    padding: 20px;
+  }
+
+  :is(.company-banner, .procedures-banner, .demands-banner, .contact-banner) h1 {
+    margin-bottom: 10px;
+    line-height: 1.15;
+  }
+}

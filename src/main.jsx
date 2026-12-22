@@ -23,6 +23,7 @@ import HeroPhotos from './HeroPhotos.jsx';
 import Company, {useCompanyPage} from './Company.jsx';
 import Procedures, {useProceduresPage} from './Procedures.jsx';
 import Demands, {useDemandsPage} from './Demands.jsx';
+import './page-banners.css';
 
 const A='/assets/';
 const jobs=[['Agriculture','agriculture-new.jpg',Sprout],['Construction','hero-worker.jpg',HardHat],['Hospitality','hospitality-new.jpg',ConciergeBell],['Manufacturing','manufacturing.jpg',Settings]];
