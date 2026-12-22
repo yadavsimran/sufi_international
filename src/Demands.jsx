@@ -14,8 +14,7 @@ export default function Demands(){return <main className="demands-main"><section
     <article className="past-demand">
       <div>
         <h3>Larsen &amp; Toubro, Qatar (2015)</h3>
-        <p>Larsen &amp; Toubro requested 430 workers across seven roles for its operations in Doha. The three documents record the request, the employer’s guarantee, and Sufi’s authority to recruit.</p>
-        <p><strong>Historical recruitment request.</strong> For reference only.</p>
+        <p>In this <strong>historical recruitment request</strong>, Larsen &amp; Toubro sought 430 workers across seven roles for its operations in Doha. The three documents record the request, the employer’s guarantee, and Sufi’s authority to recruit.</p>
       </div>
       <div className="past-demand-documents">
         {[
