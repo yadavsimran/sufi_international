@@ -22,6 +22,7 @@ export default function Demands(){return <main className="demands-main"><section
         {[
           ['Demand Letter', 'larsen-toubro-demand-letter-2015.jpg', 2224, 2947],
           ['Guarantee Letter', 'larsen-toubro-guarantee-letter-2015.jpg', 2294, 2977],
+          ['Power of Attorney (2015)', 'larsen-toubro-power-of-attorney-2015.jpg', 2550, 3508],
         ].map(([title, file, width, height]) => (
           <a key={file} href={`/assets/${file}`} target="_blank" rel="noopener noreferrer" aria-label={`Open the full-size ${title} in a new tab`}>
             <span>{title}</span>
