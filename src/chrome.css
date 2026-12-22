@@ -9,6 +9,7 @@ html{scroll-padding-top:107px}
 .site .contactbtn{background:#c4161c;padding:12px 19px;font-size:16px}
 .site .nav nav>a,.site .dropdown>button{border-bottom:3px solid transparent}
 .site .nav nav .active{color:#d0121b;border-bottom-color:#d0121b}
+@media(min-width:701px){.site .nav > .contactbtn{display:none}}
 @media(min-width:701px) and (hover:hover){
   .site .nav nav > a:hover,
   .site .nav nav > .dropdown > button:hover{color:#d0121b}
