@@ -1,5 +1,9 @@
 import React, {useState} from 'react';
-import {UserRound, Mail, Phone, Layers, MessageSquare, Send} from 'lucide-react';
+import {UserRound, Mail, Phone, Layers, MessageSquare, Send, MapPin, Navigation} from 'lucide-react';
+
+const officeName = 'Sufi International Services Pvt. Ltd.';
+const officeAddress = 'Manpower Bazaar, Sinamangal-9, Kathmandu, Nepal';
+const officeDestination = encodeURIComponent(`${officeName}, ${officeAddress}`);
 
 export default function Contact(){
   const [notice,setNotice]=useState('');
@@ -13,7 +17,8 @@ export default function Contact(){
   }
   return <main className="contact-main">
     <section className="contact-banner" aria-labelledby="contact-title"><div className="contact-banner-copy"><h1 id="contact-title">Get in <em>Touch</em></h1><p><a href="#home">Home</a><span>/</span><span>Get in Touch</span></p></div></section>
-    <section className="contact-content wrap"><h2>Reach Out to Us</h2><p className="contact-intro">Are you an employer or company looking to recruit qualified and reliable talent from Nepal? Get in touch with us to discuss<br className="desktop-break"/> your manpower requirements, hiring plans, or any related inquiries.</p>
+    <div className="contact-content wrap">
+    <section><h2>Reach Out to Us</h2><p className="contact-intro">Are you an employer or company looking to recruit qualified and reliable talent from Nepal? Get in touch with us to discuss<br className="desktop-break"/> your manpower requirements, hiring plans, or any related inquiries.</p>
       <form onSubmit={submit}>
         <div className="contact-fields">
           <label className="contact-field"><span><UserRound/></span><input name="name" autoComplete="name" placeholder="Your Name" aria-label="Your Name" required/></label>
@@ -26,5 +31,26 @@ export default function Contact(){
         {notice&&<p className="form-notice" role="status">{notice}</p>}
       </form>
     </section>
+    <section className="office-visit" aria-labelledby="office-visit-title">
+      <h2 id="office-visit-title">Visit Our Office</h2>
+      <div className="office-visit-card">
+        <div className="office-visit-details">
+          <MapPin aria-hidden="true" />
+          <h3>{officeName}</h3>
+          <address>{officeAddress}</address>
+          <a className="office-directions" href={`https://www.google.com/maps/dir/?api=1&destination=${officeDestination}`} target="_blank" rel="noopener noreferrer">
+            <Navigation size={18} aria-hidden="true" /> Get Directions
+          </a>
+          <p>See your route and travel distance in Google Maps.</p>
+        </div>
+        <iframe
+          className="office-map"
+          title="Map of the Sufi International Services office"
+          src={`https://maps.google.com/maps?q=${officeDestination}&z=16&output=embed`}
+          loading="lazy"
+        />
+      </div>
+    </section>
+    </div>
   </main>
 }
