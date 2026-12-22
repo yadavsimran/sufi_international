@@ -20,6 +20,23 @@ export function useDocumentsPage(){
   return active;
 }
 
+export function CertificatePreview(){
+  return (
+  <div className="certificate-preview">
+    <h3>Certificate of Incorporation</h3>
+    <a href={incorporationCertificate} target="_blank" rel="noopener noreferrer" aria-label="Open the full-size Certificate of Incorporation in a new tab">
+      <img
+        className="certificate-scan"
+        src={incorporationCertificate}
+        alt="Certificate of Incorporation for Sufi International Services Pvt. Ltd., issued on 19 December 2008"
+        width="2340"
+        height="3020"
+      />
+    </a>
+  </div>
+  );
+}
+
 export default function Documents(){
   return <main className="wrap documents-main">
     <h1>Documents</h1>
@@ -36,18 +53,7 @@ export default function Documents(){
           <a className="certificate-link" href={incorporationCertificate} target="_blank" rel="noopener noreferrer">View Certificate</a>
         </div>
       </article>
-      <div className="certificate-preview">
-        <h3>Certificate of Incorporation</h3>
-        <a href={incorporationCertificate} target="_blank" rel="noopener noreferrer" aria-label="Open the full-size Certificate of Incorporation in a new tab">
-          <img
-            className="certificate-scan"
-            src={incorporationCertificate}
-            alt="Certificate of Incorporation for Sufi International Services Pvt. Ltd., issued on 19 December 2008"
-            width="2340"
-            height="3020"
-          />
-        </a>
-      </div>
+      <CertificatePreview />
     </section>
     <section aria-labelledby="recruitment-documents-title">
       <h2 id="recruitment-documents-title">Recruitment Documents</h2>
