@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 
 const photos = [
   ['home-construction-site.jpg', 'Two construction workers talking at an outdoor building site'],
-  ['home-nurse.jpg', 'A nurse checking a patient’s blood pressure'],
+  ['home-nurse-oximeter.jpg', 'A healthcare worker placing a pulse oximeter on a patient’s finger'],
   ['home-waiter-indoors.jpg', 'A waiter serving food and a drink indoors'],
   ['home-management.jpg', 'Colleagues in a management meeting'],
 ];
