@@ -25,6 +25,7 @@ html{scroll-padding-top:107px}
   .site .nav nav{
     justify-content:flex-end;
     gap:clamp(12px,2.4vw,40px);
+    padding-inline-end:clamp(0px,calc((100vw - 900px) * .14),100px);
     letter-spacing:.025em;
   }
   .site .nav .dropdown > button{letter-spacing:inherit}
