@@ -56,8 +56,11 @@ export default function Demands(){return <main className="demands-main"><section
         <div className="recruitment-column" key={column[0][0]}>
           {column.map(([category, Icon, roles]) => (
             <article className="demand-directory-card" key={category}>
-              <h3><Icon size={22} aria-hidden="true" />{category}</h3>
-              <ul>{roles.map(role => <li key={role}>{role}</li>)}</ul>
+              <h3>{category}</h3>
+              <div className="recruitment-card-body">
+                <ul>{roles.map(role => <li key={role}>{role}</li>)}</ul>
+                <Icon aria-hidden="true" strokeWidth={1.5} />
+              </div>
             </article>
           ))}
         </div>
