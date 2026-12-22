@@ -33,7 +33,7 @@ export default function Contact(){
     </section>
     <section className="office-visit" aria-labelledby="office-visit-title">
       <h2 id="office-visit-title">Visit Our Office</h2>
-      <p className="contact-intro">Meet our team in person to ask questions and discuss any concerns. Use the map below to plan your journey to our office.</p>
+      <p className="contact-intro">Meet our team in person to discuss your goals, ask questions, and plan your next steps toward working abroad.</p>
       <div className="office-visit-card">
         <div className="office-visit-details">
           <MapPin aria-hidden="true" />
