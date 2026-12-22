@@ -9,6 +9,10 @@ html{scroll-padding-top:107px}
 .site .contactbtn{background:#c4161c;padding:12px 19px;font-size:16px}
 .site .nav nav>a,.site .dropdown>button{border-bottom:3px solid transparent}
 .site .nav nav .active{color:#d0121b;border-bottom-color:#d0121b}
+.site .nav nav > a:focus-visible,.site .nav nav .dropdown > button:focus-visible{border-bottom-color:#d0121b}
+@media(hover:hover){
+  .site .nav nav > a:hover,.site .nav nav .dropdown > button:hover{border-bottom-color:#d0121b}
+}
 .site .footinner{min-height:96px;gap:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap}
 .site .footinner a{font-size:15px;gap:15px}
 .site .footinner a+a{border-left:1px solid #b4d6bc;padding-left:30px}
