@@ -5,6 +5,7 @@
 .hero-photos img.is-current{opacity:1}
 .hero-photos img[src$="home-waiter-indoors.jpg"]{object-fit:contain;object-position:center;background:#181511}
 .hero-photos img[src$="home-nurse-oximeter.jpg"]{object-fit:cover;object-position:center 60%;transform:scaleX(-1)}
+.hero-photos img[src$="home-management-desk.jpg"]{object-fit:cover;object-position:left 64%;transform:scaleX(-1)}
 .hero-photos button{position:absolute;right:12px;bottom:12px;z-index:1;min-height:44px;padding:8px 14px;border:1px solid #fff;border-radius:6px;background:#073b2a;color:#fff;font-size:14px}
 .hero-photos button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.hero-photos img{transition:none}}

@@ -4,7 +4,7 @@ const photos = [
   ['home-construction-site.jpg', 'Two construction workers talking at an outdoor building site'],
   ['home-nurse-oximeter.jpg', 'A healthcare worker placing a pulse oximeter on a patient’s finger'],
   ['home-waiter-indoors.jpg', 'A waiter serving food and a drink indoors'],
-  ['home-management.jpg', 'Colleagues in a management meeting'],
+  ['home-management-desk.jpg', 'A man in a blue suit working at a laptop in an office'],
 ];
 
 export default function HeroPhotos(){
