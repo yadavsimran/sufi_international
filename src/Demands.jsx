@@ -14,13 +14,14 @@ export default function Demands(){return <main className="demands-main"><section
     <article className="past-demand">
       <div>
         <h3>Larsen &amp; Toubro, Qatar (2015)</h3>
-        <p>In this historical recruitment request, Larsen &amp; Toubro sought 430 workers across seven roles for its operations in Doha. The three documents record the request, the employer’s guarantee, and Sufi’s authority to recruit.</p>
+        <p>In this historical recruitment request, Larsen &amp; Toubro sought 430 workers across seven roles for its operations in Doha. The documents record the request, the employer’s guarantee, Sufi’s authority to recruit, and each company’s responsibilities.</p>
       </div>
       <div className="past-demand-documents">
         {[
           ['Demand Letter', 'larsen-toubro-demand-letter-2015.jpg', 2224, 2947],
           ['Guarantee Letter', 'larsen-toubro-guarantee-letter-2015.jpg', 2294, 2977],
           ['Power of Attorney (2015)', 'larsen-toubro-power-of-attorney-2015.jpg', 2237, 2930],
+          ['Recruitment Agreement (2015)', 'larsen-toubro-recruitment-agreement-2015.jpg', 2175, 2896],
         ].map(([title, file, width, height]) => (
           <a key={file} href={`/assets/${file}`} target="_blank" rel="noopener noreferrer" aria-label={`Open the full-size ${title} in a new tab`}>
             <span>{title}</span>
