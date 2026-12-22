@@ -8,10 +8,10 @@
 .hero-photos img[src$="home-management-desk.jpg"]{object-fit:cover;object-position:left 64%;transform:scaleX(-1)}
 .hero-photo-toggle{position:absolute;inset:0;width:100%;padding:0;border:0;background:transparent;cursor:pointer}
 .hero-photo-toggle:focus-visible{outline:3px solid #fff;outline-offset:-6px}
-.hero-photo-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:7px 10px;border-radius:20px;background:#0008;pointer-events:none}
-.hero-photo-dots span{width:9px;height:9px;border:1px solid #fff;border-radius:50%}
-.hero-photo-dots span.is-current{background:#fff}
-@media(prefers-reduced-motion:reduce){.hero-photos img{transition:none}}
+.hero-photo-dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;background:#071c18a6;pointer-events:none}
+.hero-photo-dots span{width:6px;height:6px;border-radius:999px;background:#ffffff8c;transition:width .24s ease,background-color .24s ease}
+.hero-photo-dots span.is-current{width:24px;background:#fff}
+@media(prefers-reduced-motion:reduce){.hero-photos img,.hero-photo-dots span{transition:none}}
 .hero .heropanel{pointer-events:none}
 .hero .greenbtn{pointer-events:auto}
 @media(max-width:700px){
