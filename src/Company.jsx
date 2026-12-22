@@ -1,13 +1,23 @@
 import React, {useEffect,useState} from 'react';
 import './company.css';
-import {CertificatePreview} from './Documents.jsx';
 export function useCompanyPage(){
  const [hash,setHash]=useState(location.hash);
  useEffect(()=>{const update=()=>setHash(location.hash);window.addEventListener('hashchange',update);return()=>window.removeEventListener('hashchange',update)},[]);
- const company=['#about','#team'].includes(hash);
- useEffect(()=>{if(company){document.title='About Us | Sufi International Services';requestAnimationFrame(()=>hash==='#team'?document.getElementById('team-section')?.scrollIntoView({behavior:'smooth'}):window.scrollTo(0,0))}},[hash,company]);
+ const section = {'#team':'team-section', '#credentials':'credentials', '#documents':'credentials'}[hash];
+ const company = hash === '#about' || Boolean(section);
+ useEffect(()=>{if(company){document.title='About Us | Sufi International Services';requestAnimationFrame(()=>section?document.getElementById(section)?.scrollIntoView({behavior:'smooth'}):window.scrollTo(0,0))}},[hash,company,section]);
  return company;
 }
+function CredentialPreview({title, file, width, height, children}){
+ return <article className="credential-preview">
+  <h3>{title}</h3>
+  <p>{children}</p>
+  <a href={`/assets/${file}`} target="_blank" rel="noopener noreferrer" aria-label={`Open the full-size ${title} in a new tab`}>
+   <img src={`/assets/${file}`} alt={`Scan of the ${title} issued to Sufi International Services Pvt. Ltd.`} width={width} height={height} loading="lazy" />
+  </a>
+ </article>;
+}
+
 const team=[['Mr. Bindeshwar Ray','Managing Director'],['Mr. Indrajeet Yadav','Director'],['Mr. Amit Adhikari','Business Development Manager'],['Mr. Bishwajit Ray','Flight & Deployment Coordinator']];
 const teamPhotos=['bindeshwar-ray-latest.png','indrajeet-yadav-latest.png','amit-adhikari.jpg','bishwajit-ray.jpg'];
 export default function Company(){return <main className="company-main">
@@ -15,6 +25,17 @@ export default function Company(){return <main className="company-main">
   <img className="company-banner-photo" src="/assets/about-construction-team.jpg" alt="Two workers in yellow hard hats reviewing plans as they walk across a construction site" width="1500" height="1000"/>
   <div className="company-banner-text"><h1>About Us</h1><nav aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><span>Company</span><span>/</span><strong>About Us</strong></nav></div>
  </section>
- <div className="wrap company-content"><section aria-labelledby="who-title"><h2 id="who-title">Who We Are</h2><p className="company-intro"><strong>Sufi International Services Pvt. Ltd.</strong> is a Nepal-based manpower recruitment company connecting qualified Nepalese talent with reputable international employers through ethical, professional, and transparent recruitment services. We serve as a trusted bridge between skilled, hardworking Nepalese professionals and global employment opportunities, ensuring the right people for the right roles across various sectors.</p><CertificatePreview /></section>
+ <div className="wrap company-content"><section aria-labelledby="who-title"><h2 id="who-title">Who We Are</h2><p className="company-intro"><strong>Sufi International Services Pvt. Ltd.</strong> is a Nepal-based manpower recruitment company connecting qualified Nepalese talent with reputable international employers through ethical, professional, and transparent recruitment services. We serve as a trusted bridge between skilled, hardworking Nepalese professionals and global employment opportunities, ensuring the right people for the right roles across various sectors.</p></section>
+ <section id="credentials" aria-labelledby="credentials-title">
+  <h2 id="credentials-title">Company Registration &amp; Licensing</h2>
+  <div className="credential-previews">
+   <CredentialPreview title="Certificate of Incorporation" file="certificate-of-incorporation.jpg" width={2006} height={2388}>
+    Registration no. 58675/065/066 · Incorporated on <time dateTime="2008-12-19">19 December 2008</time>
+   </CredentialPreview>
+   <CredentialPreview title="Foreign Employment Licence" file="foreign-employment-licence.jpg" width={2550} height={3508}>
+    Department of Foreign Employment · Licence no. 796/065/066
+   </CredentialPreview>
+  </div>
+ </section>
  <section id="team-section" aria-labelledby="team-title"><h2 id="team-title">Meet Our Team</h2><div className="team-grid">{team.map(([name,role],index)=><article className="team-card" key={name}><div className="team-portrait"><img src={`/assets/${teamPhotos[index]}`} alt={name}/></div><div className="team-details"><h3>{name}</h3><p className="team-role">{role}</p></div></article>)}</div></section>
  </div></main>}

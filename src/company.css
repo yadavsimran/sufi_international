@@ -20,3 +20,23 @@
 .team-photo.team-photo-3{background-image:url('/assets/bishwajit-ray.jpg');background-size:contain;background-position:center;background-color:#fff}
 .team-portrait{aspect-ratio:252/157;position:relative;display:flex;align-items:center;justify-content:center;padding:0;background:#fff;border-bottom:1px solid #dce2df;overflow:hidden}.team-portrait img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
 #team-section{margin-top:clamp(32px,4vw,48px)}
+
+#credentials{margin-top:clamp(32px,4vw,48px)}
+.credential-previews{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),280px));
+ gap:24px;
+ margin-top:20px;
+}
+.credential-preview{display:flex;flex-direction:column}
+.credential-preview h3{margin:0;color:#073b2a}
+.credential-preview p{margin:8px 0 12px;line-height:1.6}
+.credential-preview a{
+ display:block;
+ margin-top:auto;
+ border:1px solid #dce8df;
+ border-radius:8px;
+ background:#fff;
+ cursor:zoom-in;
+}
+.credential-preview img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
