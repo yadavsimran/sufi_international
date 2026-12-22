@@ -33,6 +33,7 @@ export default function Contact(){
     </section>
     <section className="office-visit" aria-labelledby="office-visit-title">
       <h2 id="office-visit-title">Visit Our Office</h2>
+      <p className="contact-intro">Visit our office in Sinamangal to meet our team, discuss your recruitment needs, or ask about overseas job opportunities.</p>
       <div className="office-visit-card">
         <div className="office-visit-details">
           <MapPin aria-hidden="true" />
