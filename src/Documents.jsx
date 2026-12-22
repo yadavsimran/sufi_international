@@ -29,8 +29,8 @@ export function CertificatePreview(){
         className="certificate-scan"
         src={incorporationCertificate}
         alt="Certificate of Incorporation for Sufi International Services Pvt. Ltd., issued on 19 December 2008"
-        width="2340"
-        height="3020"
+        width="2006"
+        height="2388"
       />
     </a>
   </div>
