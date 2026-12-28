@@ -9,11 +9,11 @@ export function useCompanyPage(){
  useEffect(()=>{if(company){document.title='About Us | Sufi International Services';requestAnimationFrame(()=>section?document.getElementById(section)?.scrollIntoView({behavior:'smooth'}):window.scrollTo(0,0))}},[hash,company,section]);
  return company;
 }
-function CredentialPreview({title, file, width, height, children}){
+function CredentialPreview({title, file, width, height, children, pages, downloadFile}){
  return <article className="credential-preview">
   <h3>{title}</h3>
   <p>{children}</p>
-  <DocumentScan title={title} file={file} alt={`Scan of the ${title} issued to Sufi International Services Pvt. Ltd.`} width={width} height={height} />
+  <DocumentScan title={title} file={file} alt={`Scan of the ${title} issued to Sufi International Services Pvt. Ltd.`} width={width} height={height} pages={pages} downloadFile={downloadFile} />
  </article>;
 }
 
@@ -31,8 +31,15 @@ export default function Company(){return <main className="company-main">
    <CredentialPreview title="Certificate of Incorporation" file="certificate-of-incorporation.jpg" width={2006} height={2388}>
     Registration no. 58675/065/066 · Incorporated on <time dateTime="2008-12-19">19 December 2008</time>
    </CredentialPreview>
-   <CredentialPreview title="Foreign Employment Licence" file="foreign-employment-licence.jpg" width={2262} height={2806}>
-    Department of Foreign Employment · Licence no. 796/065/066
+   <CredentialPreview title="Foreign Employment Licence" file="sufi-licence-page-1.jpg" width={1319} height={1800}
+    downloadFile="sufi-foreign-employment-licence.pdf"
+    pages={[
+     {file:'sufi-licence-page-1.jpg', label:'Foreign Employment Licence — English translation'},
+     {file:'sufi-licence-page-2.jpg', label:'Renewal history and conditions — English translation'},
+     {file:'sufi-licence-page-3.jpg', label:'Original Foreign Employment Licence — Nepali'},
+     {file:'sufi-licence-page-4.jpg', label:'Original renewal records and conditions — Nepali'},
+    ]}>
+    Licence no. 796/065/066 · Renewed through mid-July 2027
    </CredentialPreview>
   </div>
  </section>
