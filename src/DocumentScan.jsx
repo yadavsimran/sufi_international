@@ -3,7 +3,7 @@ import {createPortal} from 'react-dom';
 import {X, Download} from 'lucide-react';
 import './document-scan.css';
 
-export default function DocumentScan({title, file, alt, width, height, showTitle = false, pages, downloadFile}){
+export default function DocumentScan({title, file, alt, width, height, showTitle = false, pages, downloadFile, spreadPages}){
   const dialog = useRef(null);
   const [opened, setOpened] = useState(false);
   const src = `/assets/${file}`;
@@ -25,12 +25,12 @@ export default function DocumentScan({title, file, alt, width, height, showTitle
   return <>
     <a href={src} onClick={open} aria-haspopup="dialog" aria-label={`View ${title}`}>
       {showTitle && <span>{title}</span>}
-      <img src={src} alt={alt} width={width} height={height} loading="lazy" />
+      {spreadPages ? <span className="credential-spread">{spreadPages.map(page => <img key={page.file} src={`/assets/${page.file}`} alt={page.label} loading="lazy"/>)}</span> : <img src={src} alt={alt} width={width} height={height} loading="lazy" />}
     </a>
     {createPortal(
       <dialog
         ref={dialog}
-        className="document-scan-dialog"
+        className={`document-scan-dialog${spreadPages ? ' document-spread-dialog' : ''}`}
         aria-label={title}
         onClose={()=>setOpened(false)}
         onClick={event=>{if(event.target===event.currentTarget) event.currentTarget.close()}}
@@ -44,7 +44,7 @@ export default function DocumentScan({title, file, alt, width, height, showTitle
             <X aria-hidden="true" />
           </button>
         </div>
-        {pages ? opened && <div className="document-scan-pages">
+        {spreadPages ? opened && <div className="credential-spread document-spread-pages">{spreadPages.map(page => <img key={page.file} src={`/assets/${page.file}`} alt={page.label}/>)}</div> : pages ? opened && <div className="document-scan-pages">
           {pages.map((page, index)=><figure key={page.file}>
             <figcaption>Page {index + 1} of {pages.length} · {page.label}</figcaption>
             <img src={`/assets/${page.file}`} alt={page.label} loading={index === 0 ? 'eager' : 'lazy'}/>

@@ -9,11 +9,11 @@ export function useCompanyPage(){
  useEffect(()=>{if(company){document.title='About Us | Sufi International Services';requestAnimationFrame(()=>section?document.getElementById(section)?.scrollIntoView({behavior:'smooth'}):window.scrollTo(0,0))}},[hash,company,section]);
  return company;
 }
-function CredentialPreview({title, file, width, height, children, pages, downloadFile, hideTitle = false}){
+function CredentialPreview({title, file, width, height, children, pages, downloadFile, hideTitle = false, spreadPages}){
  return <article className="credential-preview">
   {!hideTitle && <h3>{title}</h3>}
   <p>{children}</p>
-  <DocumentScan title={title} file={file} alt={`Scan of the ${title} issued to Sufi International Services Pvt. Ltd.`} width={width} height={height} pages={pages} downloadFile={downloadFile} />
+  <DocumentScan title={title} file={file} alt={`Scan of the ${title} issued to Sufi International Services Pvt. Ltd.`} width={width} height={height} pages={pages} downloadFile={downloadFile} spreadPages={spreadPages} />
  </article>;
 }
 
@@ -27,17 +27,25 @@ export default function Company(){return <main className="company-main">
  <div className="wrap company-content"><section aria-labelledby="who-title"><h2 id="who-title">Who We Are</h2><p className="company-intro"><strong>Sufi International Services Pvt. Ltd.</strong> is a Nepal-based manpower recruitment company connecting qualified Nepalese talent with reputable international employers through ethical, professional, and transparent recruitment services. We serve as a trusted bridge between skilled, hardworking Nepalese professionals and global employment opportunities, ensuring the right people for the right roles across various sectors.</p></section>
  <section id="credentials" aria-labelledby="credentials-title">
   <h2 id="credentials-title">Company Registration &amp; Licensing</h2>
-  <div className="credential-previews">
+  <div className="credential-previews registration-grid">
    <CredentialPreview title="Certificate of Incorporation" file="certificate-of-incorporation.jpg" width={2006} height={2388}>
     Registration no. 58675/065/066 · Incorporated on <time dateTime="2008-12-19">19 December 2008</time>
    </CredentialPreview>
-   <CredentialPreview title="Notarized Licence" file="sufi-licence-page-1.jpg" width={1319} height={1800}
-    downloadFile="sufi-notarized-licence-front.pdf">
-    Foreign Employment Licence no. 796/065/066 · Notarized English translation
-   </CredentialPreview>
-   <CredentialPreview title="Notarized Licence" hideTitle file="sufi-licence-page-2.jpg" width={1354} height={1800}
-    downloadFile="sufi-notarized-licence-back.pdf">
-    Renewal history and conditions · Renewed through mid-July 2027
+   <article className="credential-preview">
+    <h3>Notarized Licence</h3>
+    <p>Licence no. 796/065/066 · Renewed through mid-July 2027</p>
+    <div className="notarized-preview-pair">
+     <DocumentScan title="Notarized Licence" file="sufi-licence-page-1.jpg" alt="Notarized English licence" width={1319} height={1800} downloadFile="sufi-notarized-licence-front.pdf"/>
+     <DocumentScan title="Notarized Licence" file="sufi-licence-page-2.jpg" alt="Notarized English renewal records and conditions" width={1354} height={1800} downloadFile="sufi-notarized-licence-back.pdf"/>
+    </div>
+   </article>
+   <CredentialPreview title="Nepali Licence" file="sufi-licence-page-3.jpg"
+    downloadFile="sufi-nepali-licence.pdf"
+    spreadPages={[
+     {file:'sufi-licence-page-3.jpg', label:'Original Nepali Foreign Employment Licence'},
+     {file:'sufi-licence-page-4.jpg', label:'Original Nepali renewal records and conditions'},
+    ]}>
+    Original licence and renewal records · Licence no. 796/065/066
    </CredentialPreview>
   </div>
  </section>
