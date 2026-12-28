@@ -1,4 +1,4 @@
-.mobile-drawer{position:fixed;inset:0;margin:0 0 0 auto;width:min(340px,88vw);max-width:none;height:100dvh;max-height:none;border:0;padding:0;color:#111827;background:#fff;box-shadow:-10px 0 35px #0003;overflow:hidden;animation:drawer-in .25s ease-out}
+.mobile-drawer{position:fixed;inset:0;margin:0 0 0 auto;width:min(340px,88vw);max-width:none;height:100dvh;max-height:none;border:0;padding:0;color:#111827;background:rgb(255 255 255 / 88%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:-10px 0 35px #0003;overflow:hidden;animation:drawer-in .25s ease-out}
 .mobile-drawer::backdrop{background:#001d1480}
 .mobile-drawer.closing{animation:drawer-out .2s ease-in forwards}
 .drawer-panel{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:20px 24px 32px;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(32px,env(safe-area-inset-bottom))}
