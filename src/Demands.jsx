@@ -1,24 +1,23 @@
-import React,{useEffect,useState} from 'react';
-import {HardHat, Laptop, Wrench, Shield, UsersRound, Hammer, ConciergeBell, ShoppingCart, Briefcase, ClipboardList} from 'lucide-react';
+import React,{useEffect,useState,useId} from 'react';
 import './demands.css';
 import DocumentScan from './DocumentScan.jsx';
 
 const recruitmentColumns = [
   [
-    ['Engineers', HardHat, ['Civil Engineer', 'Mechanical Engineer', 'Electronic Engineer', 'Electrical Engineer', 'Computer Engineer', 'Software Engineer']],
-    ['Information Technology', Laptop, ['System Analyst', 'IT Engineer', 'Web Designer', 'Graphic Designer', 'Programmer', 'System Administrator', 'Computer Operator']],
-    ['Mechanics', Wrench, ['Diesel Mechanic', 'Auto Mechanic', 'Denter', 'Auto Painter', 'Petrol Mechanic']],
-    ['Security', Shield, ['Commando', 'Bodyguard', 'Security Guard', 'Watchman']],
+    ['Engineers', 'engineers', ['Civil Engineer', 'Mechanical Engineer', 'Electronic Engineer', 'Electrical Engineer', 'Computer Engineer', 'Software Engineer']],
+    ['Information Technology', 'it', ['System Analyst', 'IT Engineer', 'Web Designer', 'Graphic Designer', 'Programmer', 'System Administrator', 'Computer Operator']],
+    ['Mechanics', 'mechanics', ['Diesel Mechanic', 'Auto Mechanic', 'Denter', 'Auto Painter', 'Petrol Mechanic']],
+    ['Security', 'security', ['Commando', 'Bodyguard', 'Security Guard', 'Watchman']],
   ],
   [
-    ['Unskilled', UsersRound, ['Labourer', 'Helper', 'Gardener', 'Cleaner', 'Timekeeper', 'Sweeper']],
-    ['Skilled', Hammer, ['Welder', 'Scaffolder', 'Mason', 'Steel Fixer', 'Plumber', 'Carpenter', 'Painter', 'Driver (Heavy & Light)', 'Electrician', 'Heavy Equipment Operator']],
-    ['Hotel', ConciergeBell, ['Manager', 'Accountant', 'Cashier', 'Waiter / Waitress', 'Steward / Stewardess', 'Cook', 'Kitchen Helper', 'Housekeeper', 'Bell Attendant', 'Room Attendant', 'Storekeeper', 'Receptionist']],
+    ['Unskilled', 'general', ['Labourer', 'Helper', 'Gardener', 'Cleaner', 'Timekeeper', 'Sweeper']],
+    ['Skilled', 'skilled', ['Welder', 'Scaffolder', 'Mason', 'Steel Fixer', 'Plumber', 'Carpenter', 'Painter', 'Driver (Heavy & Light)', 'Electrician', 'Heavy Equipment Operator']],
+    ['Hotel', 'hotel', ['Manager', 'Accountant', 'Cashier', 'Waiter / Waitress', 'Steward / Stewardess', 'Cook', 'Kitchen Helper', 'Housekeeper', 'Bell Attendant', 'Room Attendant', 'Storekeeper', 'Receptionist']],
   ],
   [
-    ['Supermarket', ShoppingCart, ['Manager', 'Supervisor', 'Sales Staff']],
-    ['Administrative', Briefcase, ['CEO', 'Director', 'Manager', 'Administrative Staff', 'Secretary', 'Clerk']],
-    ['Supervisors', ClipboardList, ['Land Surveyor', 'Industrial Supervisor', 'Civil Foreman', 'Electrical Foreman', 'Agricultural Supervisor']],
+    ['Supermarket', 'supermarket', ['Manager', 'Supervisor', 'Sales Staff']],
+    ['Administrative', 'administrative', ['CEO', 'Director', 'Manager', 'Administrative Staff', 'Secretary', 'Clerk']],
+    ['Supervisors', 'supervisors', ['Land Surveyor', 'Industrial Supervisor', 'Civil Foreman', 'Electrical Foreman', 'Agricultural Supervisor']],
   ],
 ];
 
@@ -46,21 +45,34 @@ const clientsByCountry = [
   ]],
 ];
 
+// Pexels photo IDs by category: engineers 8487338, IT 6805152, mechanics 8986041,
+// security 13051291, general 8811394, skilled 5846247, hotel 4350083,
+// supermarket 8475178, administrative 7875944, supervisors 8961026.
+function RecruitmentCard({category, image, roles}){
+  const [expanded, setExpanded] = useState(false);
+  const listId = useId();
+  const visibleRoles = expanded ? roles : roles.slice(0, 3);
+  return <article className="recruitment-photo-card">
+    <h3>{category}</h3>
+    <img className="recruitment-photo" src={`/assets/category-${image}.jpg`} alt={`A photograph of ${category.toLowerCase()} work`} width="800" height="600" loading="lazy" />
+    <div className="recruitment-roles">
+      <ul id={listId}>{visibleRoles.map(role => <li key={role}>{role}</li>)}</ul>
+      {roles.length > 3 && <button type="button" aria-expanded={expanded} aria-controls={listId} onClick={()=>setExpanded(!expanded)}>
+        {expanded ? 'Show fewer' : 'View all'}
+        <span className="sr-only"> {category} roles</span>
+      </button>}
+    </div>
+  </article>;
+}
+
 export function useDemandsPage(){const [active,setActive]=useState(location.hash==='#demands');useEffect(()=>{const update=()=>setActive(location.hash==='#demands');window.addEventListener('hashchange',update);return()=>window.removeEventListener('hashchange',update)},[]);useEffect(()=>{if(active){document.title='Manpower Demands | Sufi International Services';window.scrollTo(0,0)}},[active]);return active}
 export default function Demands(){return <main className="demands-main"><section className="demands-banner"><img className="demands-banner-photo" src="/assets/demands-abu-dhabi.jpg" alt="Abu Dhabi skyline across the waterfront on a clear day" width="1500" height="1000"/><div className="demands-banner-copy"><h1>Manpower <em>Demands</em></h1><nav aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><strong>Demands</strong></nav></div></section><div className="wrap demands-content">
   <section aria-labelledby="recruitment-categories-title">
     <h2 id="recruitment-categories-title">Recruitment Categories</h2>
     <p className="demands-intro">Roles we recruit for across a range of industries.</p>
     <div className="recruitment-columns">
-      {recruitmentColumns.map(column => (
-        <div className="recruitment-column" key={column[0][0]}>
-          {column.map(([category, Icon, roles]) => (
-            <article className="demand-directory-card" key={category}>
-              <h3><Icon size={22} aria-hidden="true" />{category}</h3>
-              <ul>{roles.map(role => <li key={role}>{role}</li>)}</ul>
-            </article>
-          ))}
-        </div>
+      {recruitmentColumns.flat().map(([category, image, roles]) => (
+        <RecruitmentCard key={category} category={category} image={image} roles={roles} />
       ))}
     </div>
   </section>
