@@ -47,7 +47,7 @@ const clientsByCountry = [
 
 // Pexels photo IDs by category: engineers 8487338, IT 6805152, mechanics 8986041,
 // security 13051291, general 8811394, skilled 5846247, hotel 4350083,
-// supermarket 8475178, administrative 7875944, supervisors 8961026.
+// supermarket 8475178, administrative 7658251, supervisors 8961026.
 function RecruitmentCard({category, image, roles}){
   const [expanded, setExpanded] = useState(false);
   const listId = useId();
