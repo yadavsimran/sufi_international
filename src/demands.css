@@ -68,6 +68,7 @@
 .recruitment-photo-header::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba(0,0,0,.25) 45%,transparent 75%);pointer-events:none}
 .recruitment-photo-card h3{position:absolute;inset:0 0 auto;z-index:2;margin:0;padding:16px;color:#fff;line-height:1.4;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 .recruitment-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 40%;border-block:1px solid #dce2df}
+.client-flag-card .recruitment-photo{object-fit:contain;object-position:center;background:#fff}
 .recruitment-roles{padding:16px}
 .recruitment-roles ul{margin:0;padding-left:20px;line-height:1.6}
 .recruitment-roles li + li{margin-top:4px}

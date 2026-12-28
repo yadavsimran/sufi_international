@@ -48,20 +48,20 @@ const clientsByCountry = [
 // Pexels photo IDs by category: engineers 8487338, IT 6805152, mechanics 8986041,
 // security 13051291, general 8811394, skilled 5846247, hotel 4350083,
 // supermarket 8475178, administrative 7658251, supervisors 8961026.
-function RecruitmentCard({category, image, roles}){
+function RecruitmentCard({category, image, roles, flag = false}){
   const [expanded, setExpanded] = useState(false);
   const listId = useId();
   const visibleRoles = expanded ? roles : roles.slice(0, 3);
-  return <article className="recruitment-photo-card">
+  return <article className={`recruitment-photo-card${flag ? ' client-flag-card' : ''}`}>
     <div className="recruitment-photo-header">
-      <img className="recruitment-photo" src={`/assets/category-${image}.jpg`} alt={`A photograph of ${category.toLowerCase()} work`} width="800" height="600" loading="lazy" />
+      <img className="recruitment-photo" src={flag ? `/assets/flags/${image}-large.png` : `/assets/category-${image}.jpg`} alt={flag ? `Flag of ${category}` : `A photograph of ${category.toLowerCase()} work`} width="800" height="600" loading="lazy" />
       <h3>{category}</h3>
     </div>
     <div className="recruitment-roles">
       <ul id={listId}>{visibleRoles.map(role => <li key={role}>{role}</li>)}</ul>
       {roles.length > 3 && <button type="button" aria-expanded={expanded} aria-controls={listId} onClick={()=>setExpanded(!expanded)}>
         {expanded ? 'Show fewer' : 'View all'}
-        <span className="sr-only"> {category} roles</span>
+        <span className="sr-only"> {category} {flag ? 'companies' : 'roles'}</span>
       </button>}
     </div>
   </article>;
@@ -83,10 +83,7 @@ export default function Demands(){return <main className="demands-main"><section
     <p className="demands-intro">Companies we have worked with.</p>
     <div className="client-countries">
       {clientsByCountry.map(([country, code, companies]) => (
-        <article className="demand-directory-card" key={code}>
-          <h3><img src={`/assets/flags/${code}.png`} alt="" width="24" height="24" loading="lazy" />{country}</h3>
-          <ul>{companies.map(company => <li key={company}>{company}</li>)}</ul>
-        </article>
+        <RecruitmentCard key={code} category={country} image={code} roles={companies} flag />
       ))}
     </div>
   </section>
