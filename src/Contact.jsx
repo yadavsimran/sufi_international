@@ -30,7 +30,7 @@ export default function Contact(){
       form.reset();
       setNotice('Your message was sent. Thank you for contacting us.');
     } catch {
-      setNotice('We couldn’t send your message. Please try again or email info@sufiintlservice.com.');
+      setNotice('We couldn’t send your message. Please try again or email sufiintlpvt@gmail.com.');
     } finally {
       setSending(false);
     }
