@@ -53,8 +53,10 @@ function RecruitmentCard({category, image, roles}){
   const listId = useId();
   const visibleRoles = expanded ? roles : roles.slice(0, 3);
   return <article className="recruitment-photo-card">
-    <h3>{category}</h3>
-    <img className="recruitment-photo" src={`/assets/category-${image}.jpg`} alt={`A photograph of ${category.toLowerCase()} work`} width="800" height="600" loading="lazy" />
+    <div className="recruitment-photo-header">
+      <img className="recruitment-photo" src={`/assets/category-${image}.jpg`} alt={`A photograph of ${category.toLowerCase()} work`} width="800" height="600" loading="lazy" />
+      <h3>{category}</h3>
+    </div>
     <div className="recruitment-roles">
       <ul id={listId}>{visibleRoles.map(role => <li key={role}>{role}</li>)}</ul>
       {roles.length > 3 && <button type="button" aria-expanded={expanded} aria-controls={listId} onClick={()=>setExpanded(!expanded)}>
