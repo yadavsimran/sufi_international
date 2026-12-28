@@ -9,9 +9,9 @@ export function useCompanyPage(){
  useEffect(()=>{if(company){document.title='About Us | Sufi International Services';requestAnimationFrame(()=>section?document.getElementById(section)?.scrollIntoView({behavior:'smooth'}):window.scrollTo(0,0))}},[hash,company,section]);
  return company;
 }
-function CredentialPreview({title, file, width, height, children, pages, downloadFile}){
+function CredentialPreview({title, file, width, height, children, pages, downloadFile, hideTitle = false}){
  return <article className="credential-preview">
-  <h3>{title}</h3>
+  {!hideTitle && <h3>{title}</h3>}
   <p>{children}</p>
   <DocumentScan title={title} file={file} alt={`Scan of the ${title} issued to Sufi International Services Pvt. Ltd.`} width={width} height={height} pages={pages} downloadFile={downloadFile} />
  </article>;
@@ -31,11 +31,11 @@ export default function Company(){return <main className="company-main">
    <CredentialPreview title="Certificate of Incorporation" file="certificate-of-incorporation.jpg" width={2006} height={2388}>
     Registration no. 58675/065/066 · Incorporated on <time dateTime="2008-12-19">19 December 2008</time>
    </CredentialPreview>
-   <CredentialPreview title="Notarized Licence — Front" file="sufi-licence-page-1.jpg" width={1319} height={1800}
+   <CredentialPreview title="Notarized Licence" file="sufi-licence-page-1.jpg" width={1319} height={1800}
     downloadFile="sufi-notarized-licence-front.pdf">
     Foreign Employment Licence no. 796/065/066 · Notarized English translation
    </CredentialPreview>
-   <CredentialPreview title="Notarized Licence — Back" file="sufi-licence-page-2.jpg" width={1354} height={1800}
+   <CredentialPreview title="Notarized Licence" hideTitle file="sufi-licence-page-2.jpg" width={1354} height={1800}
     downloadFile="sufi-notarized-licence-back.pdf">
     Renewal history and conditions · Renewed through mid-July 2027
    </CredentialPreview>
