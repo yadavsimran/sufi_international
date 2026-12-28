@@ -1,4 +1,18 @@
 @media (prefers-reduced-motion: no-preference) {
+  .motion-ready{opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.2,.7,.2,1) var(--motion-delay,0ms),transform .65s cubic-bezier(.2,.7,.2,1) var(--motion-delay,0ms)}
+  .motion-ready.motion-visible,.motion-ready:focus-within{opacity:1;transform:none}
+  .recruitment-photo-card,.team-card,.services-list>li,.whygrid>article{transition:box-shadow .25s ease,border-color .25s ease,opacity .65s ease var(--motion-delay,0ms),transform .65s cubic-bezier(.2,.7,.2,1) var(--motion-delay,0ms)}
+  .recruitment-photo-header img,.team-portrait img{transition:transform .45s ease}
+  .site .nav a,.site .dropdown>button,.drawer-panel a{transition:color .2s ease,background-color .2s ease}
+  .dropdown>button svg,.drawer-company svg{transition:transform .2s ease}
+  .dropdown>button[aria-expanded=true] svg{transform:rotate(180deg)}
+  .dropdownpanel{animation:menu-enter .2s ease-out}
+  .recruitment-roles li{animation:menu-enter .22s ease-out}
+  @keyframes menu-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  @media(hover:hover) and (pointer:fine){
+    .recruitment-photo-card:hover,.team-card:hover,.services-list>li:hover,.whygrid>article:hover{border-color:#aac9b8;box-shadow:0 10px 28px #073b2a12}
+    .recruitment-photo-card:not(.client-flag-card):hover .recruitment-photo,.team-card:hover .team-portrait img{transform:scale(1.035)}
+  }
   .section-entered { animation: section-enter .38s ease-out both; }
   @keyframes section-enter {
     from { opacity: .82; transform: translateY(10px); }
@@ -22,6 +36,12 @@
     }
   }
 }
+.back-to-top{position:fixed;right:24px;bottom:24px;bottom:max(24px,env(safe-area-inset-bottom));z-index:45;display:grid;place-items:center;width:46px;height:46px;border:1px solid #ffffff66;border-radius:50%;background:#07522b;color:#fff;box-shadow:0 4px 18px #073b2a26;cursor:pointer}
+.back-to-top:hover{background:#073b2a}
+.back-to-top:focus-visible{outline:3px solid #c4161c;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.back-to-top{animation:menu-enter .2s ease-out;transition:background-color .2s ease}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.motion-ready{opacity:1;transform:none;transition:none}.site .job img{transition:none}.site .job:hover img{transform:none}}
+@media print{.motion-ready{opacity:1!important;transform:none!important}.back-to-top{display:none}}
 .site :is(.greenbtn, .contactbtn, .send-message, .job, .menubutton):focus-visible {
   outline: 2px solid #08713a;
   outline-offset: 4px;
