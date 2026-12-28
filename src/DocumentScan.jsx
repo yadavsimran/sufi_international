@@ -1,9 +1,9 @@
 import React, {useRef, useState, useEffect} from 'react';
 import {createPortal} from 'react-dom';
-import {X, Download} from 'lucide-react';
+import {X} from 'lucide-react';
 import './document-scan.css';
 
-export default function DocumentScan({title, file, alt, width, height, showTitle = false, pages, downloadFile, spreadPages}){
+export default function DocumentScan({title, file, alt, width, height, showTitle = false, pages, spreadPages}){
   const dialog = useRef(null);
   const [opened, setOpened] = useState(false);
   const src = `/assets/${file}`;
@@ -23,23 +23,22 @@ export default function DocumentScan({title, file, alt, width, height, showTitle
   }
 
   return <>
-    <a href={src} onClick={open} aria-haspopup="dialog" aria-label={`View ${title}`}>
+    <button type="button" className="document-scan-trigger" onClick={open} onContextMenu={event=>event.preventDefault()} onDragStart={event=>event.preventDefault()} aria-haspopup="dialog" aria-label={`View ${title}`}>
       {showTitle && <span>{title}</span>}
       {spreadPages ? <span className="credential-spread">{spreadPages.map(page => <img key={page.file} src={`/assets/${page.file}`} alt={page.label} loading="lazy"/>)}</span> : <img src={src} alt={alt} width={width} height={height} loading="lazy" />}
-    </a>
+    </button>
     {createPortal(
       <dialog
         ref={dialog}
         className={`document-scan-dialog${spreadPages ? ' document-spread-dialog' : ''}`}
         aria-label={title}
+        onContextMenu={event=>event.preventDefault()}
+        onDragStart={event=>event.preventDefault()}
         onClose={()=>setOpened(false)}
         onClick={event=>{if(event.target===event.currentTarget) event.currentTarget.close()}}
       >
         <div className="document-scan-toolbar">
           <strong>{title}</strong>
-          {downloadFile && <a className="document-scan-download" href={`/assets/${downloadFile}`} download>
-            <Download size={18} aria-hidden="true"/><span>Download PDF</span>
-          </a>}
           <button type="button" autoFocus aria-label="Close document" onClick={()=>dialog.current.close()}>
             <X aria-hidden="true" />
           </button>
