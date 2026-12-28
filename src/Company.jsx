@@ -31,15 +31,13 @@ export default function Company(){return <main className="company-main">
    <CredentialPreview title="Certificate of Incorporation" file="certificate-of-incorporation.jpg" width={2006} height={2388}>
     Registration no. 58675/065/066 · Incorporated on <time dateTime="2008-12-19">19 December 2008</time>
    </CredentialPreview>
-   <CredentialPreview title="Foreign Employment Licence" file="sufi-licence-page-1.jpg" width={1319} height={1800}
-    downloadFile="sufi-foreign-employment-licence.pdf"
-    pages={[
-     {file:'sufi-licence-page-1.jpg', label:'Foreign Employment Licence — English translation'},
-     {file:'sufi-licence-page-2.jpg', label:'Renewal history and conditions — English translation'},
-     {file:'sufi-licence-page-3.jpg', label:'Original Foreign Employment Licence — Nepali'},
-     {file:'sufi-licence-page-4.jpg', label:'Original renewal records and conditions — Nepali'},
-    ]}>
-    Licence no. 796/065/066 · Renewed through mid-July 2027
+   <CredentialPreview title="Notarized Licence — Front" file="sufi-licence-page-1.jpg" width={1319} height={1800}
+    downloadFile="sufi-notarized-licence-front.pdf">
+    Foreign Employment Licence no. 796/065/066 · Notarized English translation
+   </CredentialPreview>
+   <CredentialPreview title="Notarized Licence — Back" file="sufi-licence-page-2.jpg" width={1354} height={1800}
+    downloadFile="sufi-notarized-licence-back.pdf">
+    Renewal history and conditions · Renewed through mid-July 2027
    </CredentialPreview>
   </div>
  </section>
