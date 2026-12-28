@@ -60,7 +60,7 @@ function RecruitmentCard({category, image, roles, flag = false}){
     <div className="recruitment-roles">
       <ul id={listId}>{visibleRoles.map(role => <li key={role}>{role}</li>)}</ul>
       {roles.length > 3 && <button type="button" aria-expanded={expanded} aria-controls={listId} onClick={()=>setExpanded(!expanded)}>
-        {expanded ? 'Show fewer' : 'View all'}
+        {expanded ? 'View less' : 'View more'}
         <span className="sr-only"> {category} {flag ? 'companies' : 'roles'}</span>
       </button>}
     </div>
